@@ -197,6 +197,7 @@ function appliquerTextes() {
 
 function changerLangue() {
   langue = langue === "fr" ? "en" : "fr";
+  localStorage.setItem("langue", langue);
   appliquerTextes();
 
   // on remplit à nouveau les listes sans perdre le choix de l'utilisateur
@@ -220,7 +221,14 @@ function appliquerTheme() {
 
 function changerTheme() {
   theme = theme === "sombre" ? "clair" : "sombre";
+  localStorage.setItem("theme", theme);
   appliquerTheme();
+}
+
+// On reprend les choix de la dernière visite
+function lireReglages() {
+  langue = localStorage.getItem("langue") || "fr";
+  theme = localStorage.getItem("theme") || "sombre";
 }
 
 // ----- Événements -----
@@ -237,6 +245,7 @@ btnLangue.addEventListener("click", changerLangue);
 btnTheme.addEventListener("click", changerTheme);
 
 // ----- Démarrage -----
+lireReglages();
 appliquerTextes();
 appliquerTheme();
 chargerUnites();
