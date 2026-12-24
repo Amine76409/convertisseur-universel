@@ -58,6 +58,7 @@ function remplirUnites() {
   if (categorie.unites.length > 1) {
     listeVers.selectedIndex = 1;
   }
+  convertir();
 }
 
 // ----- Conversion -----
@@ -107,6 +108,9 @@ formulaire.addEventListener("submit", (evenement) => {
   evenement.preventDefault(); // la page ne se recharge pas
   convertir();
 });
+champValeur.addEventListener("input", convertir);
+listeDe.addEventListener("change", convertir);
+listeVers.addEventListener("change", convertir);
 
 // ----- Démarrage -----
 chargerUnites();
