@@ -91,6 +91,17 @@ function convertirTemperature(valeur, de, vers) {
   return celsius + 273.15;
 }
 
+// Affiche un nombre proprement (6 décimales maximum)
+function formater(nombre) {
+  const locale = "fr-FR";
+  const taille = Math.abs(nombre);
+  // pour les nombres très grands ou très petits, on utilise la notation scientifique
+  if (taille >= 1e12 || (taille !== 0 && taille < 1e-6)) {
+    return nombre.toExponential(4);
+  }
+  return nombre.toLocaleString(locale, { maximumFractionDigits: 6 });
+}
+
 function convertir() {
   const categorie = categorieChoisie();
   if (!categorie) return;
@@ -110,7 +121,8 @@ function convertir() {
   const de = trouverUnite(categorie, listeDe.value);
   const vers = trouverUnite(categorie, listeVers.value);
   const resultat = convertirValeur(valeur, de, vers, categorie);
-  zoneResultat.textContent = valeur + " " + de.symbole + " = " + resultat + " " + vers.symbole;
+  zoneResultat.textContent =
+    formater(valeur) + " " + de.symbole + " = " + formater(resultat) + " " + vers.symbole;
 }
 
 // Échange les unités "De" et "Vers"
