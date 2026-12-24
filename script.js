@@ -12,6 +12,7 @@ const btnInverser = document.getElementById("btn-inverser");
 const btnLangue = document.getElementById("btn-langue");
 const btnTheme = document.getElementById("btn-theme");
 const listeHistorique = document.getElementById("historique");
+const btnCopier = document.getElementById("btn-copier");
 
 // ----- Données -----
 let categories = []; // rempli avec le fichier units.json
@@ -260,6 +261,21 @@ function afficherHistorique() {
   }
 }
 
+// ----- Copier -----
+async function copierResultat() {
+  const texte = zoneResultat.textContent;
+  if (!texte.includes("=")) return;
+  try {
+    await navigator.clipboard.writeText(texte);
+    btnCopier.textContent = t("copie");
+    setTimeout(() => {
+      btnCopier.textContent = t("copier");
+    }, 1500);
+  } catch (erreur) {
+    console.error(erreur);
+  }
+}
+
 // ----- Événements -----
 listeCategorie.addEventListener("change", remplirUnites);
 formulaire.addEventListener("submit", (evenement) => {
@@ -276,6 +292,7 @@ btnTheme.addEventListener("click", changerTheme);
 champValeur.addEventListener("change", ajouterHistorique);
 listeDe.addEventListener("change", ajouterHistorique);
 listeVers.addEventListener("change", ajouterHistorique);
+btnCopier.addEventListener("click", copierResultat);
 
 // ----- Démarrage -----
 lireReglages();
