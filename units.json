@@ -111,6 +111,24 @@
         { "id": "mois", "nom": { "fr": "Mois (moyen)" }, "symbole": "mois", "facteur": 2629746 },
         { "id": "an", "nom": { "fr": "Année (moyenne)" }, "symbole": "an", "facteur": 31556952 }
       ]
+    },
+    {
+      "id": "donnees",
+      "nom": {
+        "fr": "Données numériques"
+      },
+      "base": "o",
+      "unites": [
+        { "id": "bit", "nom": { "fr": "Bit" }, "symbole": "bit", "facteur": 0.125 },
+        { "id": "o", "nom": { "fr": "Octet" }, "symbole": "o", "facteur": 1 },
+        { "id": "Ko", "nom": { "fr": "Kilooctet" }, "symbole": "Ko", "facteur": 1000 },
+        { "id": "Mo", "nom": { "fr": "Mégaoctet" }, "symbole": "Mo", "facteur": 1000000 },
+        { "id": "Go", "nom": { "fr": "Gigaoctet" }, "symbole": "Go", "facteur": 1000000000 },
+        { "id": "To", "nom": { "fr": "Téraoctet" }, "symbole": "To", "facteur": 1000000000000 },
+        { "id": "Kio", "nom": { "fr": "Kibioctet" }, "symbole": "Kio", "facteur": 1024 },
+        { "id": "Mio", "nom": { "fr": "Mébioctet" }, "symbole": "Mio", "facteur": 1048576 },
+        { "id": "Gio", "nom": { "fr": "Gibioctet" }, "symbole": "Gio", "facteur": 1073741824 }
+      ]
     }
   ]
 }
