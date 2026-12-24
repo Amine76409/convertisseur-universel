@@ -49,5 +49,49 @@ function formaterNombre(nombre, langue) {
   return nombre.toLocaleString(locale, taille < 1 ? { maximumSignificantDigits: 6 } : { maximumFractionDigits: 6 });
 }
 
+// Calcule "3*12+5" ou "(2+3)/4", sans jamais exécuter le texte.
+// calcul = terme + terme, terme = facteur * facteur, facteur = nombre ou (calcul)
+function calculer(texte) {
+  const direct = lireNombre(texte);
+  if (!Number.isNaN(direct)) return direct;
+  const propre = String(texte)
+    .replace(/[\s\u00a0\u202f]/g, "").replace(/,/g, ".").replace(/[×x]/g, "*").replace(/÷/g, "/").replace(/\*\*/g, "^");
+  const morceaux = propre.match(/\d+\.?\d*(?:e[+-]?\d+)?|\.\d+|[-+*/^()]|./gi) || [];
+  let i = 0;
+
+  function somme() {
+    let total = produit();
+    while (morceaux[i] === "+" || morceaux[i] === "-") total += morceaux[i++] === "+" ? produit() : -produit();
+    return total;
+  }
+  function produit() {
+    let total = signe();
+    while (morceaux[i] === "*" || morceaux[i] === "/") total = morceaux[i++] === "*" ? total * signe() : total / signe();
+    return total;
+  }
+  function signe() {
+    if (morceaux[i] === "-") { i++; return -signe(); }
+    if (morceaux[i] === "+") { i++; return signe(); }
+    return puissance();
+  }
+  function puissance() {
+    const base = facteur();
+    if (morceaux[i] !== "^") return base;
+    i++;
+    return base ** signe();
+  }
+  function facteur() {
+    const morceau = morceaux[i++];
+    if (morceau === "(") {
+      const dedans = somme();
+      return morceaux[i++] === ")" ? dedans : NaN;
+    }
+    return /^[\d.]/.test(morceau || "") ? Number(morceau) : NaN;
+  }
+
+  const resultat = somme();
+  return i === morceaux.length && Number.isFinite(resultat) ? resultat : NaN;
+}
+
 // Node a besoin de cette ligne pour les tests. Le navigateur l'ignore.
-if (typeof module !== "undefined") module.exports = { convertirValeur, lireNombre, formaterNombre };
+if (typeof module !== "undefined") module.exports = { convertirValeur, lireNombre, formaterNombre, calculer };

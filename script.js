@@ -30,7 +30,7 @@ const TEXTES = {
     labelDe: "De",
     labelVers: "Vers",
     titreResultat: "Résultat",
-    placeholder: "Ex : 12,5",
+    placeholder: "Ex : 12,5 ou 3*12+5",
     invalide: "Nombre invalide",
     modeClair: "Mode clair",
     modeSombre: "Mode sombre",
@@ -47,7 +47,7 @@ const TEXTES = {
     labelDe: "From",
     labelVers: "To",
     titreResultat: "Result",
-    placeholder: "E.g. 12.5",
+    placeholder: "E.g. 12.5 or 3*12+5",
     invalide: "Invalid number",
     modeClair: "Light mode",
     modeSombre: "Dark mode",
@@ -130,7 +130,7 @@ function convertir() {
     zoneResultat.textContent = "—";
     return;
   }
-  const valeur = lireNombre(texte);
+  const valeur = calculer(texte);
   if (Number.isNaN(valeur)) {
     zoneResultat.textContent = t("invalide");
     return;

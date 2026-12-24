@@ -65,3 +65,12 @@ test("lire et écrire les nombres", () => {
   assert.strictEqual(C.formaterNombre(0.00000025, "en"), "2.5 × 10⁻⁷");
   assert.strictEqual(C.formaterNombre(0, "fr"), "0");
 });
+
+test("les calculs dans le champ", () => {
+  assert.strictEqual(C.calculer("3*12+5"), 41);
+  assert.strictEqual(C.calculer("(2 + 3) x 4 / 8"), 2.5);
+  assert.strictEqual(C.calculer("-2^2"), -4);
+  assert.strictEqual(C.calculer("2^3^2"), 512);
+  assert.strictEqual(C.calculer("1,5 + 1,5"), 3);
+  for (const faux of ["3+", "(1+2", "alert(1)", "2 3 +", "1/0", "()"]) assert.ok(Number.isNaN(C.calculer(faux)), faux);
+});
