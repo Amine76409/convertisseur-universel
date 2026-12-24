@@ -958,6 +958,53 @@ var UNITES_SECOURS = {
           "facteur": 0.016666666666666666
         }
       ]
+    },
+    {
+      "id": "consommation",
+      "nom": {
+        "fr": "Consommation (carburant)",
+        "en": "Fuel consumption"
+      },
+      "type": "inverse",
+      "base": "L100",
+      "unites": [
+        {
+          "id": "L100",
+          "nom": {
+            "fr": "Litre aux 100 km",
+            "en": "Litre per 100 km"
+          },
+          "symbole": "L/100 km",
+          "facteur": 1
+        },
+        {
+          "id": "kmL",
+          "nom": {
+            "fr": "Kilomètre par litre",
+            "en": "Kilometre per litre"
+          },
+          "symbole": "km/L",
+          "facteur": 100
+        },
+        {
+          "id": "mpg",
+          "nom": {
+            "fr": "Mile par gallon (US)",
+            "en": "Mile per gallon (US)"
+          },
+          "symbole": "mpg",
+          "facteur": 235.214583
+        },
+        {
+          "id": "mpguk",
+          "nom": {
+            "fr": "Mile par gallon (UK)",
+            "en": "Mile per gallon (UK)"
+          },
+          "symbole": "mpg UK",
+          "facteur": 282.480936
+        }
+      ]
     }
   ]
 };

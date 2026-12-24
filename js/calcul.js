@@ -5,6 +5,11 @@ function convertirValeur(valeur, de, vers, categorie) {
   if (categorie.type === "temperature") {
     return convertirTemperature(valeur, de.id, vers.id);
   }
+  if (categorie.type === "inverse") {
+    // Consommation : plus on fait de km par litre, moins on consomme. L/100 km est l'unité de base.
+    const base = de.id === categorie.base ? valeur : de.facteur / valeur;
+    return vers.id === categorie.base ? base : vers.facteur / base;
+  }
   return (valeur * de.facteur) / vers.facteur;
 }
 

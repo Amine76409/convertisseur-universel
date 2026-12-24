@@ -74,3 +74,8 @@ test("les calculs dans le champ", () => {
   assert.strictEqual(C.calculer("1,5 + 1,5"), 3);
   for (const faux of ["3+", "(1+2", "alert(1)", "2 3 +", "1/0", "()"]) assert.ok(Number.isNaN(C.calculer(faux)), faux);
 });
+
+test("la consommation marche à l'envers", () => {
+  presque(convertir(5, "consommation", "L100", "kmL"), 20);
+  presque(convertir(47.0429166, "consommation", "mpg", "L100"), 5);
+});
