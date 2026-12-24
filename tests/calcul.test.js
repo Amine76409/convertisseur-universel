@@ -95,3 +95,9 @@ test("la phrase magique", () => {
   assert.strictEqual(lire("5 km en kg"), null);
   assert.strictEqual(lire("bonjour"), null);
 });
+
+test("tous les exemples proposés sont compris", () => {
+  const code = fs.readFileSync(path.join(racine, "js", "exemples.js"), "utf8");
+  const exemples = new Function(code.split("ajouterModule")[0] + "return EXEMPLES;")().flat();
+  for (const phrase of exemples) assert.ok(C.comprendrePhrase(phrase, categories)?.vers, phrase);
+});

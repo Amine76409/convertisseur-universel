@@ -559,3 +559,28 @@ button:focus-visible {
   font-size: 0.9rem;
   color: var(--turquoise);
 }
+
+/* ----- Petites puces à cliquer ----- */
+#exemples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.puce {
+  padding: 7px 14px;
+  border: 1px solid var(--bord);
+  border-radius: 999px;
+  background: var(--carte-2);
+  color: var(--texte);
+  font: inherit;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.puce:hover {
+  border-color: var(--turquoise);
+  transform: translateY(-1px);
+}
