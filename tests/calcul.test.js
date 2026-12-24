@@ -56,3 +56,12 @@ test("la copie des unités est à jour", () => {
   const texte = copie.slice(copie.indexOf("{"), copie.lastIndexOf("}") + 1);
   assert.deepStrictEqual(JSON.parse(texte).categories, categories);
 });
+
+test("lire et écrire les nombres", () => {
+  assert.strictEqual(C.lireNombre("1 000,5"), 1000.5);
+  assert.strictEqual(C.lireNombre("-3.2e6"), -3200000);
+  for (const faux of ["", "abc", "1,2,3", "12abc"]) assert.ok(Number.isNaN(C.lireNombre(faux)), faux);
+  assert.strictEqual(C.formaterNombre(1.5e15, "fr"), "1,5 × 10¹⁵");
+  assert.strictEqual(C.formaterNombre(0.00000025, "en"), "2.5 × 10⁻⁷");
+  assert.strictEqual(C.formaterNombre(0, "fr"), "0");
+});

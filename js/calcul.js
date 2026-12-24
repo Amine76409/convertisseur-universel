@@ -24,5 +24,30 @@ function convertirTemperature(valeur, de, vers) {
   return celsius + 273.15;
 }
 
+// Lit un nombre écrit à la française ou à l'anglaise : "1 000,5", "3.2e6"
+function lireNombre(texte) {
+  const propre = String(texte).replace(/[\s\u00a0\u202f']/g, "").replace(",", ".");
+  if (!/^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i.test(propre)) return NaN;
+  return Number(propre);
+}
+
+// Les petits chiffres en l'air, pour écrire 10⁻⁹
+function exposant(n) {
+  return String(n).replace(/./g, (c) => (c === "-" ? "⁻" : "⁰¹²³⁴⁵⁶⁷⁸⁹"[c]));
+}
+
+// Affiche un nombre proprement
+function formaterNombre(nombre, langue) {
+  if (!Number.isFinite(nombre)) return "∞";
+  const locale = langue === "en" ? "en-US" : "fr-FR";
+  const taille = Math.abs(nombre);
+  if (taille >= 1e12 || (taille !== 0 && taille < 1e-4)) {
+    // Très grand ou très petit : on écrit 1,5 × 10⁹
+    const [m, e] = nombre.toExponential(4).split("e");
+    return Number(m).toLocaleString(locale, { maximumFractionDigits: 4 }) + " × 10" + exposant(Number(e));
+  }
+  return nombre.toLocaleString(locale, taille < 1 ? { maximumSignificantDigits: 6 } : { maximumFractionDigits: 6 });
+}
+
 // Node a besoin de cette ligne pour les tests. Le navigateur l'ignore.
-if (typeof module !== "undefined") module.exports = { convertirValeur };
+if (typeof module !== "undefined") module.exports = { convertirValeur, lireNombre, formaterNombre };

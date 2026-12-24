@@ -117,28 +117,20 @@ function trouverUnite(categorie, id) {
   return categorie.unites.find((u) => u.id === id);
 }
 
-// Affiche un nombre proprement (6 décimales maximum)
 function formater(nombre) {
-  const locale = langue === "en" ? "en-US" : "fr-FR";
-  const taille = Math.abs(nombre);
-  // pour les nombres très grands ou très petits, on utilise la notation scientifique
-  if (taille >= 1e12 || (taille !== 0 && taille < 1e-6)) {
-    return nombre.toExponential(4);
-  }
-  return nombre.toLocaleString(locale, { maximumFractionDigits: 6 });
+  return formaterNombre(nombre, langue);
 }
 
 function convertir() {
   const categorie = categorieChoisie();
   if (!categorie) return;
 
-  // on accepte la virgule comme en français
-  const texte = champValeur.value.trim().replace(",", ".");
+  const texte = champValeur.value.trim();
   if (texte === "") {
     zoneResultat.textContent = "—";
     return;
   }
-  const valeur = Number(texte);
+  const valeur = lireNombre(texte);
   if (Number.isNaN(valeur)) {
     zoneResultat.textContent = t("invalide");
     return;
