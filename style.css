@@ -394,3 +394,49 @@ main section:first-of-type {
   transform: translateY(0) scale(0.97);
   filter: brightness(0.95);
 }
+
+/* ----- Historique ----- */
+#historique {
+  margin-top: 14px;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+
+#historique li {
+  padding: 12px 16px;
+  border-left: 3px solid var(--violet);
+  border-radius: 10px;
+  background: var(--carte-2);
+  font-family: var(--police-mono);
+  font-size: 0.92rem;
+  animation: glisser 0.4s ease-out both;
+}
+
+/* chaque ligne arrive un peu après la précédente */
+#historique li:nth-child(2) {
+  animation-delay: 0.05s;
+  opacity: 0.85;
+}
+
+#historique li:nth-child(3) {
+  animation-delay: 0.1s;
+  opacity: 0.7;
+}
+
+#historique li:nth-child(4) {
+  animation-delay: 0.15s;
+  opacity: 0.55;
+}
+
+#historique li:nth-child(5) {
+  animation-delay: 0.2s;
+  opacity: 0.4;
+}
+
+@keyframes glisser {
+  from {
+    opacity: 0;
+    transform: translateX(-12px);
+  }
+}
