@@ -112,3 +112,12 @@ test("les questions du quiz ont une seule bonne réponse", () => {
     assert.ok(q.choix.includes(q.bonne));
   }
 });
+
+test("tous les fichiers du site existent et sont dans le cache", () => {
+  const page = fs.readFileSync(path.join(racine, "index.html"), "utf8");
+  const sw = fs.readFileSync(path.join(racine, "sw.js"), "utf8");
+  for (const [, fichier] of page.matchAll(/src="([^"]+)"/g)) {
+    assert.ok(fs.existsSync(path.join(racine, fichier)), fichier);
+    assert.ok(sw.includes(`"${fichier}"`), fichier + " manque dans sw.js");
+  }
+});
