@@ -653,3 +653,22 @@ button:focus-visible {
 .case:hover {
   transform: translateY(-2px);
 }
+
+/* ----- Explication du calcul ----- */
+#explication {
+  margin-top: 8px;
+  color: var(--texte-doux);
+  font-size: 0.95rem;
+}
+
+#actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+#btn-copier {
+  margin-top: 0;
+}
