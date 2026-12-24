@@ -1,70 +1,62 @@
-# Convertisseur universel
+# Convertisseur universel 🔁
 
-Convertisseur d'unités de mesure en HTML, JavaScript et JSON, qui fonctionne entièrement dans le navigateur.
+Écris **« 180 cm en pieds »** et regarde le résultat s'animer. 15 catégories, plus de 90 unités, et un **voyage du proton à l'univers**. HTML, CSS et JavaScript, sans framework.
 
-## Fonctionnalités
+## Lancer
 
-- 8 catégories : longueur, masse, température, volume, surface, vitesse, temps et données numériques
-- Conversion en direct pendant la saisie (la virgule est acceptée)
-- Bouton pour inverser les unités
-- Interface en français et en anglais
-- Mode clair et mode sombre
-- Historique des 5 dernières conversions
-- Bouton pour copier le résultat
-- La langue et le thème sont gardés pour la prochaine visite (localStorage)
-- Aucun serveur, aucun compte, aucune donnée envoyée
+Double-clique sur **`index.html`**. C'est tout : plus besoin de serveur.
 
-## Fichiers
+## Ce qu'on peut faire
+
+- **Phrase magique** : `5 miles en km`, `3*250 mL en cup`, `350 °F en °C`. Au clavier ou à la voix.
+- **Voyage à travers les échelles** : un seul zoom, de 10⁻¹⁵ à 10²⁷ mètres (molette, doigt ou pilote automatique).
+- **Une scène animée par catégorie** : balance, thermomètre, course, sablier, récipient qui se remplit...
+- **Comparaisons concrètes** : en girafes, en tours Eiffel, en piscines olympiques.
+- **Calculs dans le champ** : `(2+3)*4`, avec l'explication de la conversion.
+- **Toutes les unités d'un coup**, favoris, historique gardé, lien à partager.
+- **Quiz** : devine la conversion et bats ton record.
+- Français et anglais, mode clair et sombre, téléphone et ordinateur.
+
+| Touche | Effet |
+|---|---|
+| `Ctrl + K` ou `/` | écrire une phrase |
+| `I` | inverser les unités |
+
+## Vie privée
+
+Tout se passe dans le navigateur : aucun compte, aucune donnée envoyée. Une seule exception, **si tu cliques sur 🎤** : Chrome et Edge envoient ta voix à leur service pour la transformer en texte.
+
+## Les fichiers
 
 | Fichier | Rôle |
 |---|---|
-| `index.html` | Structure de la page |
-| `style.css` | Apparence de la page (à venir) |
-| `script.js` | Chargement des unités, conversion, langue, thème, historique |
-| `units.json` | Liste des catégories et des unités |
+| `units.json` | toutes les catégories et les unités |
+| `script.js` | le formulaire, la langue, le thème, l'historique |
+| `js/calcul.js` | les calculs et la compréhension des phrases (testés) |
+| `js/modules.js` | le système de modules |
+| `js/scene.js`, `js/scenes/` | les scènes animées |
+| `js/voyage.js` | le voyage du proton à l'univers |
+| `js/unites.js` | copie de `units.json`, pour marcher sans serveur |
+| `sw.js`, `site.webmanifest` | le site installable, sans Internet |
 
-## Lancer le projet
+## Ajouter une unité
 
-Le fichier `units.json` est chargé avec `fetch`, donc la page doit être ouverte avec un petit serveur local (sinon le navigateur bloque la lecture du fichier).
-
-**Avec VS Code :** installer l'extension *Live Server*, faire un clic droit sur `index.html` puis *Open with Live Server*.
-
-**Avec Python :**
-
-```bash
-python -m http.server 8000
-```
-
-Puis ouvrir <http://localhost:8000> dans le navigateur.
-
-## Structure de `units.json`
-
-Chaque catégorie a une unité de base. Chaque unité a un `facteur` : c'est la valeur de cette unité dans l'unité de base.
+1. Ajoute une ligne dans la bonne catégorie de `units.json` :
 
 ```json
-{
-  "categories": [
-    {
-      "id": "longueur",
-      "nom": { "fr": "Longueur", "en": "Length" },
-      "base": "m",
-      "unites": [
-        { "id": "km", "nom": { "fr": "Kilomètre", "en": "Kilometre" }, "symbole": "km", "facteur": 1000 }
-      ]
-    }
-  ]
-}
+{ "id": "km", "nom": { "fr": "Kilomètre", "en": "Kilometre" }, "symbole": "km", "facteur": 1000 }
 ```
 
-Pour convertir, on passe par l'unité de base :
+2. Mets la copie à jour : `node outils/copier-unites.js`
 
-```text
-résultat = valeur × facteur(de) ÷ facteur(vers)
+Pour convertir, on passe par l'unité de base : `résultat = valeur × facteur(de) ÷ facteur(vers)`.
+Deux exceptions : les températures (des formules) et la consommation de carburant (une division).
+
+## Tests
+
+```bash
+node --test
 ```
-
-Les températures n'ont pas de facteur (elles ont `"type": "temperature"`) : elles sont converties avec des formules qui passent par les degrés Celsius.
-
-Pour ajouter une unité, il suffit d'ajouter une ligne dans la bonne catégorie de `units.json`.
 
 ## Auteur
 
