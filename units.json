@@ -94,6 +94,23 @@
         { "id": "kn", "nom": { "fr": "Nœud" }, "symbole": "kn", "facteur": 0.5144444444444445 },
         { "id": "fts", "nom": { "fr": "Pied par seconde" }, "symbole": "ft/s", "facteur": 0.3048 }
       ]
+    },
+    {
+      "id": "temps",
+      "nom": {
+        "fr": "Temps"
+      },
+      "base": "s",
+      "unites": [
+        { "id": "ms", "nom": { "fr": "Milliseconde" }, "symbole": "ms", "facteur": 0.001 },
+        { "id": "s", "nom": { "fr": "Seconde" }, "symbole": "s", "facteur": 1 },
+        { "id": "min", "nom": { "fr": "Minute" }, "symbole": "min", "facteur": 60 },
+        { "id": "h", "nom": { "fr": "Heure" }, "symbole": "h", "facteur": 3600 },
+        { "id": "j", "nom": { "fr": "Jour" }, "symbole": "j", "facteur": 86400 },
+        { "id": "sem", "nom": { "fr": "Semaine" }, "symbole": "sem", "facteur": 604800 },
+        { "id": "mois", "nom": { "fr": "Mois (moyen)" }, "symbole": "mois", "facteur": 2629746 },
+        { "id": "an", "nom": { "fr": "Année (moyenne)" }, "symbole": "an", "facteur": 31556952 }
+      ]
     }
   ]
 }
