@@ -714,3 +714,99 @@ button:focus-visible {
     order: 2;
   }
 }
+
+/* ----- Voyage à travers les échelles ----- */
+#btn-voyage {
+  display: grid;
+  gap: 2px;
+  padding: 20px 28px;
+  border: 1px solid rgba(124, 92, 255, 0.5);
+  border-radius: var(--rayon);
+  background:
+    radial-gradient(circle at 85% 30%, rgba(255, 92, 168, 0.35), transparent 45%),
+    radial-gradient(circle at 15% 80%, rgba(33, 212, 197, 0.3), transparent 45%),
+    #14102c;
+  color: #ffffff;
+  font: inherit;
+  font-size: 1.35rem;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.25s, border-color 0.25s;
+}
+
+#btn-voyage small {
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: #c9d3ea;
+}
+
+#btn-voyage:hover {
+  transform: translateY(-3px);
+  border-color: var(--rose);
+}
+
+@media (min-width: 1080px) {
+  #btn-voyage {
+    grid-column: 1 / -1;
+  }
+}
+
+#voyage {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  border: none;
+  padding: 0;
+  background: #05050f;
+  color: #ffffff;
+  overflow: hidden;
+}
+
+#voyage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+#voyage-haut {
+  position: absolute;
+  inset: 24px 24px auto;
+  text-align: center;
+  pointer-events: none;
+}
+
+#voyage-echelle {
+  font-family: var(--police-mono);
+  font-size: clamp(1.4rem, 4vw, 2.4rem);
+}
+
+#voyage-info {
+  margin-top: 4px;
+  color: #c9d3ea;
+}
+
+#voyage-bas {
+  position: absolute;
+  inset: auto 24px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+#voyage-bas input {
+  flex: 1 1 200px;
+  max-width: 560px;
+  padding: 0;
+  accent-color: #21d4c5;
+}
+
+#voyage-bas .puce {
+  background: #1c2640;
+  color: #ffffff;
+  border-color: #46557f;
+}
