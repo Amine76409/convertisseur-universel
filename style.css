@@ -175,3 +175,52 @@ h2 {
   letter-spacing: 0.14em;
   color: var(--texte-doux);
 }
+
+/* ----- Grille du formulaire ----- */
+form {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 8px 14px;
+  align-items: center;
+}
+
+form label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--texte-doux);
+}
+
+label[for="valeur"],
+#valeur,
+label[for="categorie"],
+#categorie {
+  grid-column: 1 / -1;
+}
+
+label[for="categorie"],
+label[for="unite-de"],
+label[for="unite-vers"] {
+  margin-top: 10px;
+}
+
+label[for="unite-de"] {
+  grid-column: 1;
+}
+
+label[for="unite-vers"] {
+  grid-column: 3;
+  grid-row: 5;
+}
+
+#unite-de {
+  grid-column: 1;
+}
+
+#btn-inverser {
+  grid-column: 2;
+  align-self: center;
+}
+
+#unite-vers {
+  grid-column: 3;
+}
