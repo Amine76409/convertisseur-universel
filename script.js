@@ -23,10 +23,19 @@ async function chargerUnites() {
     const reponse = await fetch("units.json");
     const donnees = await reponse.json();
     categories = donnees.categories;
+    remplirCategories();
   } catch (erreur) {
     // fetch ne marche pas si on ouvre le fichier sans serveur
     zoneResultat.textContent = "Impossible de charger les unités.";
     console.error(erreur);
+  }
+}
+
+// ----- Remplissage des listes -----
+function remplirCategories() {
+  listeCategorie.innerHTML = "";
+  for (const categorie of categories) {
+    listeCategorie.add(new Option(nomDe(categorie), categorie.id));
   }
 }
 
