@@ -868,3 +868,8 @@ button:focus-visible {
 #favoris:not(:empty) {
   margin-top: 14px;
 }
+
+/* ----- Micro ----- */
+#btn-micro {
+  margin-top: 12px;
+}
