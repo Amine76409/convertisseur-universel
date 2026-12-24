@@ -10,10 +10,12 @@ const listeVers = document.getElementById("unite-vers");
 const zoneResultat = document.getElementById("resultat");
 const btnInverser = document.getElementById("btn-inverser");
 const btnLangue = document.getElementById("btn-langue");
+const btnTheme = document.getElementById("btn-theme");
 
 // ----- Données -----
 let categories = []; // rempli avec le fichier units.json
 let langue = "fr"; // "fr" ou "en"
+let theme = "sombre"; // "sombre" ou "clair"
 
 // Textes de l'interface dans les deux langues
 const TEXTES = {
@@ -190,6 +192,7 @@ function appliquerTextes() {
   }
   champValeur.placeholder = t("placeholder");
   btnLangue.textContent = langue === "fr" ? "EN" : "FR";
+  btnTheme.textContent = theme === "clair" ? t("modeSombre") : t("modeClair");
 }
 
 function changerLangue() {
@@ -208,6 +211,18 @@ function changerLangue() {
   convertir();
 }
 
+// ----- Thème -----
+// Le style du mode clair viendra avec la classe "clair" sur le body
+function appliquerTheme() {
+  document.body.classList.toggle("clair", theme === "clair");
+  btnTheme.textContent = theme === "clair" ? t("modeSombre") : t("modeClair");
+}
+
+function changerTheme() {
+  theme = theme === "sombre" ? "clair" : "sombre";
+  appliquerTheme();
+}
+
 // ----- Événements -----
 listeCategorie.addEventListener("change", remplirUnites);
 formulaire.addEventListener("submit", (evenement) => {
@@ -219,7 +234,9 @@ listeDe.addEventListener("change", convertir);
 listeVers.addEventListener("change", convertir);
 btnInverser.addEventListener("click", inverserUnites);
 btnLangue.addEventListener("click", changerLangue);
+btnTheme.addEventListener("click", changerTheme);
 
 // ----- Démarrage -----
 appliquerTextes();
+appliquerTheme();
 chargerUnites();
