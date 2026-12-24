@@ -518,3 +518,25 @@ body.clair select option {
     height: 320px;
   }
 }
+
+/* ----- Accessibilité et petits détails ----- */
+/* contour bien visible quand on navigue au clavier */
+button:focus-visible {
+  outline: 3px solid var(--turquoise);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--turquoise);
+  color: #0b1020;
+}
+
+/* si l'utilisateur ne veut pas d'animations, on les coupe */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
