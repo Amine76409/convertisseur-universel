@@ -17,6 +17,22 @@
         { "id": "mi", "nom": { "fr": "Mile" }, "symbole": "mi", "facteur": 1609.344 },
         { "id": "nmi", "nom": { "fr": "Mille marin" }, "symbole": "nmi", "facteur": 1852 }
       ]
+    },
+    {
+      "id": "masse",
+      "nom": {
+        "fr": "Masse"
+      },
+      "base": "kg",
+      "unites": [
+        { "id": "mg", "nom": { "fr": "Milligramme" }, "symbole": "mg", "facteur": 1e-06 },
+        { "id": "g", "nom": { "fr": "Gramme" }, "symbole": "g", "facteur": 0.001 },
+        { "id": "kg", "nom": { "fr": "Kilogramme" }, "symbole": "kg", "facteur": 1 },
+        { "id": "t", "nom": { "fr": "Tonne" }, "symbole": "t", "facteur": 1000 },
+        { "id": "oz", "nom": { "fr": "Once" }, "symbole": "oz", "facteur": 0.028349523125 },
+        { "id": "lb", "nom": { "fr": "Livre" }, "symbole": "lb", "facteur": 0.45359237 },
+        { "id": "st", "nom": { "fr": "Stone" }, "symbole": "st", "facteur": 6.35029318 }
+      ]
     }
   ]
 }
