@@ -3,35 +3,45 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Convertisseur universel d'unités de mesure, 100 % côté client.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔁</text></svg>">
   <title>Convertisseur universel</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header>
-    <h1>Convertisseur universel</h1>
-    <p>Convertis des unités de mesure en un clic.</p>
+    <h1 data-i18n="titre">Convertisseur universel</h1>
+    <p data-i18n="sousTitre">Convertis des unités de mesure en un clic.</p>
+    <button type="button" id="btn-langue" aria-label="Changer de langue">EN</button>
+    <button type="button" id="btn-theme" aria-label="Changer de thème">Mode clair</button>
   </header>
 
   <main>
     <form id="form-conversion">
-      <label for="valeur">Valeur</label>
+      <label for="valeur" data-i18n="labelValeur">Valeur</label>
       <input type="text" id="valeur" inputmode="decimal" placeholder="Ex : 12,5" autocomplete="off">
 
-      <label for="categorie">Catégorie</label>
+      <label for="categorie" data-i18n="labelCategorie">Catégorie</label>
       <select id="categorie"></select>
 
-      <label for="unite-de">De</label>
+      <label for="unite-de" data-i18n="labelDe">De</label>
       <select id="unite-de"></select>
 
-      <label for="unite-vers">Vers</label>
-      <select id="unite-vers"></select>
+      <button type="button" id="btn-inverser" aria-label="Inverser les unités">⇄</button>
 
-      <button type="submit">Convertir</button>
+      <label for="unite-vers" data-i18n="labelVers">Vers</label>
+      <select id="unite-vers"></select>
     </form>
 
     <section>
-      <h2>Résultat</h2>
-      <p id="resultat">—</p>
+      <h2 data-i18n="titreResultat">Résultat</h2>
+      <p id="resultat" aria-live="polite">—</p>
+      <button type="button" id="btn-copier" data-i18n="copier">Copier</button>
+    </section>
+
+    <section>
+      <h2 data-i18n="titreHistorique">Historique</h2>
+      <ul id="historique"></ul>
     </section>
   </main>
 
