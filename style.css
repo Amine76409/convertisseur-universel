@@ -336,3 +336,36 @@ main section:first-of-type {
     box-shadow: var(--ombre), 0 0 40px rgba(33, 212, 197, 0.18);
   }
 }
+
+/* ----- Boutons langue et thème ----- */
+#btn-langue,
+#btn-theme {
+  position: absolute;
+  top: 18px;
+  padding: 8px 16px;
+  border: 1px solid var(--bord);
+  border-radius: 999px;
+  background: rgba(21, 29, 48, 0.6);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--texte);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.2s, background-color 0.2s;
+}
+
+#btn-langue {
+  right: 0;
+}
+
+#btn-theme {
+  left: 0;
+}
+
+#btn-langue:hover,
+#btn-theme:hover {
+  border-color: var(--turquoise);
+  transform: translateY(-2px);
+}
