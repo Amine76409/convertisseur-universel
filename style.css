@@ -672,3 +672,10 @@ button:focus-visible {
 #btn-copier {
   margin-top: 0;
 }
+
+/* ----- Comparaison concrète ----- */
+#comparaison {
+  margin-top: 12px;
+  font-size: 1.15rem;
+  font-weight: 500;
+}
