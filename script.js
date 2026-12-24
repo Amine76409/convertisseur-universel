@@ -128,11 +128,13 @@ function convertir() {
   const texte = champValeur.value.trim();
   if (texte === "") {
     zoneResultat.textContent = "—";
+    annoncer(null);
     return;
   }
   const valeur = calculer(texte);
   if (Number.isNaN(valeur)) {
     zoneResultat.textContent = t("invalide");
+    annoncer(null);
     return;
   }
 
@@ -141,6 +143,30 @@ function convertir() {
   const resultat = convertirValeur(valeur, de, vers, categorie);
   zoneResultat.textContent =
     formater(valeur) + " " + de.symbole + " = " + formater(resultat) + " " + vers.symbole;
+
+  const base = trouverUnite(categorie, categorie.base) || categorie.unites.find((u) => u.facteur === 1);
+  annoncer({ categorie, de, vers, valeur, resultat, base: convertirValeur(valeur, de, base, categorie) });
+}
+
+// Le dernier résultat, gardé pour les modules
+let etat = null;
+
+function annoncer(nouveau) {
+  etat = nouveau;
+  prevenir("conversion", etat);
+}
+
+// Change tout d'un coup : utilisé par l'historique, les favoris, la phrase magique...
+function choisir(idCategorie, idDe, idVers, valeur) {
+  const categorie = categories.find((c) => c.id === idCategorie);
+  if (!categorie || !trouverUnite(categorie, idDe) || !trouverUnite(categorie, idVers)) return false;
+  listeCategorie.value = idCategorie;
+  remplirUnites();
+  listeDe.value = idDe;
+  listeVers.value = idVers;
+  if (valeur !== undefined) champValeur.value = String(valeur).replace(".", langue === "fr" ? "," : ".");
+  convertir();
+  return true;
 }
 
 // Échange les unités "De" et "Vers"
@@ -180,6 +206,7 @@ function changerLangue() {
   listeDe.value = de;
   listeVers.value = vers;
   convertir();
+  prevenir("langue");
 }
 
 // ----- Thème -----
@@ -263,4 +290,7 @@ btnCopier.addEventListener("click", copierResultat);
 lireReglages();
 appliquerTextes();
 appliquerTheme();
-chargerUnites();
+chargerUnites().then(() => {
+  prevenir("demarrer");
+  convertir();
+});
