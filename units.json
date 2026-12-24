@@ -46,6 +46,23 @@
         { "id": "F", "nom": { "fr": "Degré Fahrenheit" }, "symbole": "°F" },
         { "id": "K", "nom": { "fr": "Kelvin" }, "symbole": "K" }
       ]
+    },
+    {
+      "id": "volume",
+      "nom": {
+        "fr": "Volume"
+      },
+      "base": "L",
+      "unites": [
+        { "id": "mL", "nom": { "fr": "Millilitre" }, "symbole": "mL", "facteur": 0.001 },
+        { "id": "cL", "nom": { "fr": "Centilitre" }, "symbole": "cL", "facteur": 0.01 },
+        { "id": "L", "nom": { "fr": "Litre" }, "symbole": "L", "facteur": 1 },
+        { "id": "m3", "nom": { "fr": "Mètre cube" }, "symbole": "m³", "facteur": 1000 },
+        { "id": "floz", "nom": { "fr": "Once liquide (US)" }, "symbole": "fl oz", "facteur": 0.0295735295625 },
+        { "id": "cup", "nom": { "fr": "Tasse (US)" }, "symbole": "cup", "facteur": 0.2365882365 },
+        { "id": "pt", "nom": { "fr": "Pinte (US)" }, "symbole": "pt", "facteur": 0.473176473 },
+        { "id": "gal", "nom": { "fr": "Gallon (US)" }, "symbole": "gal", "facteur": 3.785411784 }
+      ]
     }
   ]
 }
