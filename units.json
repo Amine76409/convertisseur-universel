@@ -33,6 +33,19 @@
         { "id": "lb", "nom": { "fr": "Livre" }, "symbole": "lb", "facteur": 0.45359237 },
         { "id": "st", "nom": { "fr": "Stone" }, "symbole": "st", "facteur": 6.35029318 }
       ]
+    },
+    {
+      "id": "temperature",
+      "nom": {
+        "fr": "Température"
+      },
+      "type": "temperature",
+      "base": "C",
+      "unites": [
+        { "id": "C", "nom": { "fr": "Degré Celsius" }, "symbole": "°C" },
+        { "id": "F", "nom": { "fr": "Degré Fahrenheit" }, "symbole": "°F" },
+        { "id": "K", "nom": { "fr": "Kelvin" }, "symbole": "K" }
+      ]
     }
   ]
 }
