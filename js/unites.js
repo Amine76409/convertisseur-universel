@@ -592,6 +592,143 @@ var UNITES_SECOURS = {
           "facteur": 1073741824
         }
       ]
+    },
+    {
+      "id": "energie",
+      "nom": {
+        "fr": "Énergie",
+        "en": "Energy"
+      },
+      "base": "J",
+      "unites": [
+        {
+          "id": "J",
+          "nom": {
+            "fr": "Joule",
+            "en": "Joule"
+          },
+          "symbole": "J",
+          "facteur": 1
+        },
+        {
+          "id": "kJ",
+          "nom": {
+            "fr": "Kilojoule",
+            "en": "Kilojoule"
+          },
+          "symbole": "kJ",
+          "facteur": 1000
+        },
+        {
+          "id": "cal",
+          "nom": {
+            "fr": "Calorie",
+            "en": "Calorie"
+          },
+          "symbole": "cal",
+          "facteur": 4.184
+        },
+        {
+          "id": "kcal",
+          "nom": {
+            "fr": "Kilocalorie",
+            "en": "Kilocalorie"
+          },
+          "symbole": "kcal",
+          "facteur": 4184
+        },
+        {
+          "id": "Wh",
+          "nom": {
+            "fr": "Wattheure",
+            "en": "Watt-hour"
+          },
+          "symbole": "Wh",
+          "facteur": 3600
+        },
+        {
+          "id": "kWh",
+          "nom": {
+            "fr": "Kilowattheure",
+            "en": "Kilowatt-hour"
+          },
+          "symbole": "kWh",
+          "facteur": 3600000
+        },
+        {
+          "id": "eV",
+          "nom": {
+            "fr": "Électronvolt",
+            "en": "Electronvolt"
+          },
+          "symbole": "eV",
+          "facteur": 1.602176634e-19
+        },
+        {
+          "id": "BTU",
+          "nom": {
+            "fr": "BTU",
+            "en": "BTU"
+          },
+          "symbole": "BTU",
+          "facteur": 1055.05585262
+        }
+      ]
+    },
+    {
+      "id": "puissance",
+      "nom": {
+        "fr": "Puissance",
+        "en": "Power"
+      },
+      "base": "W",
+      "unites": [
+        {
+          "id": "W",
+          "nom": {
+            "fr": "Watt",
+            "en": "Watt"
+          },
+          "symbole": "W",
+          "facteur": 1
+        },
+        {
+          "id": "kW",
+          "nom": {
+            "fr": "Kilowatt",
+            "en": "Kilowatt"
+          },
+          "symbole": "kW",
+          "facteur": 1000
+        },
+        {
+          "id": "MW",
+          "nom": {
+            "fr": "Mégawatt",
+            "en": "Megawatt"
+          },
+          "symbole": "MW",
+          "facteur": 1000000
+        },
+        {
+          "id": "ch",
+          "nom": {
+            "fr": "Cheval-vapeur",
+            "en": "Metric horsepower"
+          },
+          "symbole": "ch",
+          "facteur": 735.49875
+        },
+        {
+          "id": "hp",
+          "nom": {
+            "fr": "Cheval anglais",
+            "en": "Horsepower"
+          },
+          "symbole": "hp",
+          "facteur": 745.6998715822702
+        }
+      ]
     }
   ]
 };
