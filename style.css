@@ -584,3 +584,27 @@ button:focus-visible {
   border-color: var(--turquoise);
   transform: translateY(-1px);
 }
+
+/* ----- Historique cliquable ----- */
+#historique li:has(button) {
+  padding: 0;
+}
+
+#historique button {
+  width: 100%;
+  padding: 12px 16px;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+#historique li {
+  opacity: 1 !important;
+}
+
+#historique button:hover {
+  color: var(--turquoise);
+}

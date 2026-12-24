@@ -193,7 +193,7 @@ function appliquerTextes() {
 
 function changerLangue() {
   langue = langue === "fr" ? "en" : "fr";
-  localStorage.setItem("langue", langue);
+  garder("langue", langue);
   appliquerTextes();
 
   // on remplit à nouveau les listes sans perdre le choix de l'utilisateur
@@ -218,38 +218,75 @@ function appliquerTheme() {
 
 function changerTheme() {
   theme = theme === "sombre" ? "clair" : "sombre";
-  localStorage.setItem("theme", theme);
+  garder("theme", theme);
   appliquerTheme();
 }
 
 // On reprend les choix de la dernière visite
 function lireReglages() {
-  langue = localStorage.getItem("langue") || "fr";
-  theme = localStorage.getItem("theme") || "sombre";
+  langue = relire("langue", "fr") === "en" ? "en" : "fr";
+  theme = relire("theme", "sombre") === "clair" ? "clair" : "sombre";
+  const ancien = relire("historique", []);
+  historique = Array.isArray(ancien) ? ancien.filter((l) => Array.isArray(l) && l.length === 4) : [];
 }
 
 // ----- Historique -----
+// Une ligne d'historique garde les choix, pour pouvoir y revenir d'un clic
 function ajouterHistorique() {
-  const phrase = zoneResultat.textContent;
-  // on garde seulement les vraies conversions, sans doublon à la suite
-  if (!phrase.includes("=") || historique[0] === phrase) return;
-  historique.unshift(phrase);
-  historique = historique.slice(0, 5);
+  if (!etat) return;
+  const ligne = [etat.categorie.id, etat.de.id, etat.vers.id, etat.valeur];
+  if (String(historique[0]) === String(ligne)) return; // pas de doublon à la suite
+  historique.unshift(ligne);
+  historique = historique.slice(0, 8);
+  garder("historique", historique);
   afficherHistorique();
 }
 
 function afficherHistorique() {
   listeHistorique.innerHTML = "";
-  if (historique.length === 0) {
+  for (const ligne of historique) {
+    const phrase = ecrireConversion(ligne);
+    if (!phrase) continue;
+    const bouton = document.createElement("button");
+    bouton.type = "button";
+    bouton.textContent = phrase;
+    bouton.addEventListener("click", () => choisir(...ligne));
+    const li = document.createElement("li");
+    li.appendChild(bouton);
+    listeHistorique.appendChild(li);
+  }
+  if (!listeHistorique.children.length) {
     const vide = document.createElement("li");
     vide.textContent = t("historiqueVide");
     listeHistorique.appendChild(vide);
-    return;
   }
-  for (const phrase of historique) {
-    const ligne = document.createElement("li");
-    ligne.textContent = phrase;
-    listeHistorique.appendChild(ligne);
+}
+
+// Transforme [catégorie, de, vers, valeur] en "5 km = 3,1 mi"
+function ecrireConversion([idCategorie, idDe, idVers, valeur]) {
+  const categorie = categories.find((c) => c.id === idCategorie);
+  const de = categorie && trouverUnite(categorie, idDe);
+  const vers = categorie && trouverUnite(categorie, idVers);
+  if (!de || !vers) return "";
+  const resultat = convertirValeur(valeur, de, vers, categorie);
+  return formater(valeur) + " " + de.symbole + " = " + formater(resultat) + " " + vers.symbole;
+}
+
+// ----- Mémoire du navigateur -----
+// Tout est protégé : certains navigateurs refusent, et le contenu peut être abîmé
+function garder(cle, valeur) {
+  try {
+    localStorage.setItem(cle, JSON.stringify(valeur));
+  } catch (erreur) {
+    // tant pis : ça marche quand même, sans mémoire
+  }
+}
+
+function relire(cle, secours) {
+  try {
+    return JSON.parse(localStorage.getItem(cle)) ?? secours;
+  } catch (erreur) {
+    return secours;
   }
 }
 
@@ -291,6 +328,7 @@ lireReglages();
 appliquerTextes();
 appliquerTheme();
 chargerUnites().then(() => {
+  afficherHistorique();
   prevenir("demarrer");
   convertir();
 });
