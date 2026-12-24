@@ -476,3 +476,45 @@ body.clair::after {
 body.clair select option {
   background: #ffffff;
 }
+
+/* ----- Téléphone ----- */
+@media (max-width: 560px) {
+  header {
+    padding: 72px 0 24px;
+  }
+
+  form,
+  main section {
+    padding: 20px;
+  }
+
+  /* les unités passent l'une sous l'autre */
+  form {
+    grid-template-columns: 1fr;
+  }
+
+  label[for="unite-de"],
+  #unite-de,
+  #btn-inverser,
+  label[for="unite-vers"],
+  #unite-vers {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  #btn-inverser {
+    justify-self: center;
+    margin-top: 10px;
+    transform: rotate(90deg);
+  }
+
+  #btn-inverser:hover {
+    transform: rotate(270deg) scale(1.08);
+  }
+
+  body::before,
+  body::after {
+    width: 320px;
+    height: 320px;
+  }
+}
