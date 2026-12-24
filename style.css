@@ -143,3 +143,35 @@ header p {
   color: var(--texte-doux);
   font-size: 1.05rem;
 }
+
+/* ----- Cartes en verre dépoli ----- */
+form,
+main section {
+  position: relative;
+  padding: 28px;
+  border: 1px solid var(--bord);
+  border-radius: var(--rayon);
+  background: rgba(21, 29, 48, 0.7);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: var(--ombre);
+}
+
+/* fin liseré lumineux en haut de chaque carte */
+form::before,
+main section::before {
+  content: "";
+  position: absolute;
+  inset: 0 20% auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--turquoise), transparent);
+  opacity: 0.7;
+}
+
+h2 {
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--texte-doux);
+}
