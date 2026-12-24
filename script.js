@@ -62,7 +62,8 @@ function t(cle) {
 
 // Renvoie le nom d'une catégorie ou d'une unité
 function nomDe(objet) {
-  return objet.nom.fr;
+  // si le nom anglais manque, on garde le français
+  return objet.nom[langue] || objet.nom.fr;
 }
 
 // ----- Chargement des unités -----
