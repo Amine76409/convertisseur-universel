@@ -9,6 +9,7 @@ const listeDe = document.getElementById("unite-de");
 const listeVers = document.getElementById("unite-vers");
 const zoneResultat = document.getElementById("resultat");
 const btnInverser = document.getElementById("btn-inverser");
+const btnLangue = document.getElementById("btn-langue");
 
 // ----- Données -----
 let categories = []; // rempli avec le fichier units.json
@@ -187,6 +188,23 @@ function appliquerTextes() {
     element.textContent = t(element.dataset.i18n);
   }
   champValeur.placeholder = t("placeholder");
+  btnLangue.textContent = langue === "fr" ? "EN" : "FR";
+}
+
+function changerLangue() {
+  langue = langue === "fr" ? "en" : "fr";
+  appliquerTextes();
+
+  // on remplit à nouveau les listes sans perdre le choix de l'utilisateur
+  const categorie = listeCategorie.value;
+  const de = listeDe.value;
+  const vers = listeVers.value;
+  remplirCategories();
+  listeCategorie.value = categorie;
+  remplirUnites();
+  listeDe.value = de;
+  listeVers.value = vers;
+  convertir();
 }
 
 // ----- Événements -----
@@ -199,6 +217,7 @@ champValeur.addEventListener("input", convertir);
 listeDe.addEventListener("change", convertir);
 listeVers.addEventListener("change", convertir);
 btnInverser.addEventListener("click", inverserUnites);
+btnLangue.addEventListener("click", changerLangue);
 
 // ----- Démarrage -----
 appliquerTextes();
