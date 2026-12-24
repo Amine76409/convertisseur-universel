@@ -11,11 +11,13 @@ const zoneResultat = document.getElementById("resultat");
 const btnInverser = document.getElementById("btn-inverser");
 const btnLangue = document.getElementById("btn-langue");
 const btnTheme = document.getElementById("btn-theme");
+const listeHistorique = document.getElementById("historique");
 
 // ----- Données -----
 let categories = []; // rempli avec le fichier units.json
 let langue = "fr"; // "fr" ou "en"
 let theme = "sombre"; // "sombre" ou "clair"
+let historique = []; // les dernières conversions
 
 // Textes de l'interface dans les deux langues
 const TEXTES = {
@@ -181,6 +183,7 @@ function inverserUnites() {
   listeDe.value = listeVers.value;
   listeVers.value = ancienDe;
   convertir();
+  ajouterHistorique();
 }
 
 // ----- Langue -----
@@ -193,6 +196,7 @@ function appliquerTextes() {
   champValeur.placeholder = t("placeholder");
   btnLangue.textContent = langue === "fr" ? "EN" : "FR";
   btnTheme.textContent = theme === "clair" ? t("modeSombre") : t("modeClair");
+  afficherHistorique();
 }
 
 function changerLangue() {
@@ -231,11 +235,37 @@ function lireReglages() {
   theme = localStorage.getItem("theme") || "sombre";
 }
 
+// ----- Historique -----
+function ajouterHistorique() {
+  const phrase = zoneResultat.textContent;
+  // on garde seulement les vraies conversions, sans doublon à la suite
+  if (!phrase.includes("=") || historique[0] === phrase) return;
+  historique.unshift(phrase);
+  historique = historique.slice(0, 5);
+  afficherHistorique();
+}
+
+function afficherHistorique() {
+  listeHistorique.innerHTML = "";
+  if (historique.length === 0) {
+    const vide = document.createElement("li");
+    vide.textContent = t("historiqueVide");
+    listeHistorique.appendChild(vide);
+    return;
+  }
+  for (const phrase of historique) {
+    const ligne = document.createElement("li");
+    ligne.textContent = phrase;
+    listeHistorique.appendChild(ligne);
+  }
+}
+
 // ----- Événements -----
 listeCategorie.addEventListener("change", remplirUnites);
 formulaire.addEventListener("submit", (evenement) => {
   evenement.preventDefault(); // la page ne se recharge pas
   convertir();
+  ajouterHistorique();
 });
 champValeur.addEventListener("input", convertir);
 listeDe.addEventListener("change", convertir);
@@ -243,6 +273,9 @@ listeVers.addEventListener("change", convertir);
 btnInverser.addEventListener("click", inverserUnites);
 btnLangue.addEventListener("click", changerLangue);
 btnTheme.addEventListener("click", changerTheme);
+champValeur.addEventListener("change", ajouterHistorique);
+listeDe.addEventListener("change", ajouterHistorique);
+listeVers.addEventListener("change", ajouterHistorique);
 
 // ----- Démarrage -----
 lireReglages();
