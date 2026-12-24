@@ -98,5 +98,58 @@ function calculer(texte) {
   return i === morceaux.length && Number.isFinite(resultat) ? resultat : NaN;
 }
 
+// Enlève les accents, les majuscules et les espaces en trop
+function simplifier(texte) {
+  return texte.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/’/g, "'").toLowerCase().trim().replace(/\s+/g, " ");
+}
+
+// D'autres façons d'appeler une unité
+const SURNOMS = {
+  "pouces": "in", "inches": "in", "pieds": "ft", "feet": "ft", "miles": "mi", "metres": "m", "kilo": "kg", "kilos": "kg",
+  "livre": "lb", "livres": "lb", "pound": "lb", "lbs": "lb", "tonne": "t", "tonnes": "t", "celsius": "C", "fahrenheit": "F",
+  "kelvin": "K", "c": "C", "f": "F", "k": "K", "degres": "C", "km/heure": "kmh", "kilometres par heure": "kmh", "noeud": "kn",
+  "noeuds": "kn", "minutes": "min", "heure": "h", "heures": "h", "hours": "h", "jour": "j", "jours": "j", "days": "j",
+  "semaines": "sem", "ans": "an", "annees": "an", "annee": "an", "year": "an", "years": "an", "seconds": "s", "secondes": "s", "chevaux": "ch", "calories": "cal", "gb": "Go", "mb": "Mo",
+  "annees-lumiere": "al", "annees lumiere": "al", "light-years": "al", "l": "L", "litres": "L", "liters": "L", "hectares": "ha",
+};
+
+// Retrouve une unité à partir d'un mot. Renvoie toutes les réponses possibles.
+function chercherUnites(mot, categories) {
+  const exact = mot.trim();
+  const simple = simplifier(mot);
+  const niveaux = [[], [], []];                    // du plus sûr au moins sûr
+  for (const categorie of categories) {
+    for (const unite of categorie.unites) {
+      const noms = [unite.nom.fr, unite.nom.en].map(simplifier);
+      if (exact === unite.symbole || exact === unite.id) niveaux[0].push({ categorie, unite });
+      else if (noms.some((n) => n === simple || n + "s" === simple) || SURNOMS[simple] === unite.id) niveaux[1].push({ categorie, unite });
+      else if (simplifier(unite.symbole) === simple) niveaux[2].push({ categorie, unite });
+    }
+  }
+  return niveaux.flat();
+}
+
+// Comprend "180 cm en pieds" ou "3*2 km to miles". Renvoie null si ce n'est pas clair.
+function comprendrePhrase(phrase, categories) {
+  const texte = phrase.replace(/^\s*(convertis|convertir|combien font|combien fait|convert|how much is)\s+/i, "").replace(/\?\s*$/, "");
+  const m = texte.match(/^([-+\d\s.,*/^()×÷]*\d[\d\s.,*/^()×÷+-]*?)\s*([^\d\s].*?)(?:\s+(?:en|vers|to|in|into|=|->|→)\s+(.+))?$/i);
+  if (!m) return null;
+  const valeur = calculer(m[1]);
+  if (Number.isNaN(valeur)) return null;
+  const departs = chercherUnites(m[2], categories);
+  if (!m[3]) {
+    if (!departs.length) return null;
+    const { categorie, unite } = departs[0];
+    return { valeur, categorie, de: unite, vers: null };
+  }
+  const arrivees = chercherUnites(m[3], categories);
+  // Les deux unités doivent être de la même catégorie
+  for (const a of departs) {
+    const b = arrivees.find((x) => x.categorie === a.categorie);
+    if (b) return { valeur, categorie: a.categorie, de: a.unite, vers: b.unite };
+  }
+  return null;
+}
+
 // Node a besoin de cette ligne pour les tests. Le navigateur l'ignore.
-if (typeof module !== "undefined") module.exports = { convertirValeur, lireNombre, formaterNombre, calculer };
+if (typeof module !== "undefined") module.exports = { convertirValeur, lireNombre, formaterNombre, calculer, chercherUnites, comprendrePhrase };

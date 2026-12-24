@@ -540,3 +540,22 @@ button:focus-visible {
     transition: none !important;
   }
 }
+
+/* ----- Phrase magique ----- */
+#carte-phrase label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--texte-doux);
+}
+
+#phrase {
+  margin-top: 8px;
+  font-size: 1.25rem;
+}
+
+#phrase-aide {
+  min-height: 1.5em;
+  margin-top: 8px;
+  font-size: 0.9rem;
+  color: var(--turquoise);
+}

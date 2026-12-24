@@ -79,3 +79,19 @@ test("la consommation marche à l'envers", () => {
   presque(convertir(5, "consommation", "L100", "kmL"), 20);
   presque(convertir(47.0429166, "consommation", "mpg", "L100"), 5);
 });
+
+test("la phrase magique", () => {
+  const lire = (p) => {
+    const r = C.comprendrePhrase(p, categories);
+    return r && [r.valeur, r.categorie.id, r.de.id, r.vers && r.vers.id];
+  };
+  assert.deepStrictEqual(lire("180 cm en pieds"), [180, "longueur", "cm", "ft"]);
+  assert.deepStrictEqual(lire("5 miles to km"), [5, "longueur", "mi", "km"]);
+  assert.deepStrictEqual(lire("Convertis 100 km/h en mph ?"), [100, "vitesse", "kmh", "mph"]);
+  assert.deepStrictEqual(lire("20 °C en fahrenheit"), [20, "temperature", "C", "F"]);
+  assert.deepStrictEqual(lire("1,5 année-lumière en km"), [1.5, "longueur", "al", "km"]);
+  assert.deepStrictEqual(lire("3*2 kg en livres"), [6, "masse", "kg", "lb"]);
+  assert.deepStrictEqual(lire("10 kWh"), [10, "energie", "kWh", null]);
+  assert.strictEqual(lire("5 km en kg"), null);
+  assert.strictEqual(lire("bonjour"), null);
+});

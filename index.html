@@ -17,6 +17,12 @@
   </header>
 
   <main>
+    <section id="carte-phrase">
+      <label for="phrase" id="label-phrase">Écris ta question</label>
+      <input type="text" id="phrase" autocomplete="off" spellcheck="false">
+      <p id="phrase-aide" aria-live="polite"></p>
+    </section>
+
     <form id="form-conversion">
       <label for="valeur" data-i18n="labelValeur">Valeur</label>
       <input type="text" id="valeur" inputmode="decimal" placeholder="Ex : 12,5" autocomplete="off">
@@ -52,6 +58,7 @@
   <script src="js/unites.js"></script>
   <script src="js/calcul.js"></script>
   <script src="js/modules.js"></script>
+  <script src="js/phrase.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
