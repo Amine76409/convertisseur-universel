@@ -16,7 +16,11 @@
         { "id": "ft", "nom": { "fr": "Pied", "en": "Foot" }, "symbole": "ft", "facteur": 0.3048 },
         { "id": "yd", "nom": { "fr": "Yard", "en": "Yard" }, "symbole": "yd", "facteur": 0.9144 },
         { "id": "mi", "nom": { "fr": "Mile", "en": "Mile" }, "symbole": "mi", "facteur": 1609.344 },
-        { "id": "nmi", "nom": { "fr": "Mille marin", "en": "Nautical mile" }, "symbole": "nmi", "facteur": 1852 }
+        { "id": "nmi", "nom": { "fr": "Mille marin", "en": "Nautical mile" }, "symbole": "nmi", "facteur": 1852 },
+        { "id": "nm", "nom": { "fr": "Nanomètre", "en": "Nanometre" }, "symbole": "nm", "facteur": 1e-09 },
+        { "id": "um", "nom": { "fr": "Micromètre", "en": "Micrometre" }, "symbole": "µm", "facteur": 1e-06 },
+        { "id": "ua", "nom": { "fr": "Unité astronomique", "en": "Astronomical unit" }, "symbole": "ua", "facteur": 149597870700 },
+        { "id": "al", "nom": { "fr": "Année-lumière", "en": "Light-year" }, "symbole": "al", "facteur": 9460730472580800 }
       ]
     },
     {
@@ -65,7 +69,9 @@
         { "id": "floz", "nom": { "fr": "Once liquide (US)", "en": "Fluid ounce (US)" }, "symbole": "fl oz", "facteur": 0.0295735295625 },
         { "id": "cup", "nom": { "fr": "Tasse (US)", "en": "Cup (US)" }, "symbole": "cup", "facteur": 0.2365882365 },
         { "id": "pt", "nom": { "fr": "Pinte (US)", "en": "Pint (US)" }, "symbole": "pt", "facteur": 0.473176473 },
-        { "id": "gal", "nom": { "fr": "Gallon (US)", "en": "Gallon (US)" }, "symbole": "gal", "facteur": 3.785411784 }
+        { "id": "gal", "nom": { "fr": "Gallon (US)", "en": "Gallon (US)" }, "symbole": "gal", "facteur": 3.785411784 },
+        { "id": "cac", "nom": { "fr": "Cuillère à café", "en": "Teaspoon" }, "symbole": "c. à c.", "facteur": 0.005 },
+        { "id": "cas", "nom": { "fr": "Cuillère à soupe", "en": "Tablespoon" }, "symbole": "c. à s.", "facteur": 0.015 }
       ]
     },
     {
@@ -98,7 +104,9 @@
         { "id": "kmh", "nom": { "fr": "Kilomètre par heure", "en": "Kilometre per hour" }, "symbole": "km/h", "facteur": 0.2777777777777778 },
         { "id": "mph", "nom": { "fr": "Mile par heure", "en": "Mile per hour" }, "symbole": "mph", "facteur": 0.44704 },
         { "id": "kn", "nom": { "fr": "Nœud", "en": "Knot" }, "symbole": "kn", "facteur": 0.5144444444444445 },
-        { "id": "fts", "nom": { "fr": "Pied par seconde", "en": "Foot per second" }, "symbole": "ft/s", "facteur": 0.3048 }
+        { "id": "fts", "nom": { "fr": "Pied par seconde", "en": "Foot per second" }, "symbole": "ft/s", "facteur": 0.3048 },
+        { "id": "mach", "nom": { "fr": "Mach (vitesse du son)", "en": "Mach (speed of sound)" }, "symbole": "Mach", "facteur": 343 },
+        { "id": "c", "nom": { "fr": "Vitesse de la lumière", "en": "Speed of light" }, "symbole": "c", "facteur": 299792458 }
       ]
     },
     {
@@ -135,7 +143,9 @@
         { "id": "To", "nom": { "fr": "Téraoctet", "en": "Terabyte" }, "symbole": "To", "facteur": 1000000000000 },
         { "id": "Kio", "nom": { "fr": "Kibioctet", "en": "Kibibyte" }, "symbole": "Kio", "facteur": 1024 },
         { "id": "Mio", "nom": { "fr": "Mébioctet", "en": "Mebibyte" }, "symbole": "Mio", "facteur": 1048576 },
-        { "id": "Gio", "nom": { "fr": "Gibioctet", "en": "Gibibyte" }, "symbole": "Gio", "facteur": 1073741824 }
+        { "id": "Gio", "nom": { "fr": "Gibioctet", "en": "Gibibyte" }, "symbole": "Gio", "facteur": 1073741824 },
+        { "id": "Po", "nom": { "fr": "Pétaoctet", "en": "Petabyte" }, "symbole": "Po", "facteur": 1000000000000000 },
+        { "id": "Tio", "nom": { "fr": "Tébioctet", "en": "Tebibyte" }, "symbole": "Tio", "facteur": 1099511627776 }
       ]
     },
     {

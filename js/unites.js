@@ -90,6 +90,42 @@ var UNITES_SECOURS = {
           },
           "symbole": "nmi",
           "facteur": 1852
+        },
+        {
+          "id": "nm",
+          "nom": {
+            "fr": "Nanomètre",
+            "en": "Nanometre"
+          },
+          "symbole": "nm",
+          "facteur": 1e-09
+        },
+        {
+          "id": "um",
+          "nom": {
+            "fr": "Micromètre",
+            "en": "Micrometre"
+          },
+          "symbole": "µm",
+          "facteur": 1e-06
+        },
+        {
+          "id": "ua",
+          "nom": {
+            "fr": "Unité astronomique",
+            "en": "Astronomical unit"
+          },
+          "symbole": "ua",
+          "facteur": 149597870700
+        },
+        {
+          "id": "al",
+          "nom": {
+            "fr": "Année-lumière",
+            "en": "Light-year"
+          },
+          "symbole": "al",
+          "facteur": 9460730472580800
         }
       ]
     },
@@ -280,6 +316,24 @@ var UNITES_SECOURS = {
           },
           "symbole": "gal",
           "facteur": 3.785411784
+        },
+        {
+          "id": "cac",
+          "nom": {
+            "fr": "Cuillère à café",
+            "en": "Teaspoon"
+          },
+          "symbole": "c. à c.",
+          "facteur": 0.005
+        },
+        {
+          "id": "cas",
+          "nom": {
+            "fr": "Cuillère à soupe",
+            "en": "Tablespoon"
+          },
+          "symbole": "c. à s.",
+          "facteur": 0.015
         }
       ]
     },
@@ -417,6 +471,24 @@ var UNITES_SECOURS = {
           },
           "symbole": "ft/s",
           "facteur": 0.3048
+        },
+        {
+          "id": "mach",
+          "nom": {
+            "fr": "Mach (vitesse du son)",
+            "en": "Mach (speed of sound)"
+          },
+          "symbole": "Mach",
+          "facteur": 343
+        },
+        {
+          "id": "c",
+          "nom": {
+            "fr": "Vitesse de la lumière",
+            "en": "Speed of light"
+          },
+          "symbole": "c",
+          "facteur": 299792458
         }
       ]
     },
@@ -590,6 +662,24 @@ var UNITES_SECOURS = {
           },
           "symbole": "Gio",
           "facteur": 1073741824
+        },
+        {
+          "id": "Po",
+          "nom": {
+            "fr": "Pétaoctet",
+            "en": "Petabyte"
+          },
+          "symbole": "Po",
+          "facteur": 1000000000000000
+        },
+        {
+          "id": "Tio",
+          "nom": {
+            "fr": "Tébioctet",
+            "en": "Tebibyte"
+          },
+          "symbole": "Tio",
+          "facteur": 1099511627776
         }
       ]
     },
