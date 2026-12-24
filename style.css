@@ -857,3 +857,14 @@ button:focus-visible {
     order: 3;
   }
 }
+
+/* ----- Favoris ----- */
+#favoris {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#favoris:not(:empty) {
+  margin-top: 14px;
+}
