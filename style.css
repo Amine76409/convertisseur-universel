@@ -369,3 +369,28 @@ main section:first-of-type {
   border-color: var(--turquoise);
   transform: translateY(-2px);
 }
+
+/* ----- Bouton copier ----- */
+#btn-copier {
+  margin-top: 18px;
+  padding: 10px 22px;
+  border: none;
+  border-radius: 999px;
+  background: var(--turquoise);
+  color: #0b1020;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(33, 212, 197, 0.35);
+  transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
+}
+
+#btn-copier:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(33, 212, 197, 0.5);
+}
+
+#btn-copier:active {
+  transform: translateY(0) scale(0.97);
+  filter: brightness(0.95);
+}
