@@ -679,3 +679,38 @@ button:focus-visible {
   font-size: 1.15rem;
   font-weight: 500;
 }
+
+/* ----- Scène animée ----- */
+#scene {
+  display: block;
+  width: 100%;
+  height: 340px;
+  margin-top: 14px;
+}
+
+/* grand écran : le formulaire à gauche, la scène à droite */
+@media (min-width: 1080px) {
+  main {
+    width: min(1180px, 100% - 48px);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  #carte-phrase,
+  #carte-tableau {
+    grid-column: 1 / -1;
+  }
+
+  #form-conversion {
+    grid-column: 1;
+  }
+
+  /* l'historique se met à droite de la scène */
+  main section:has(#historique) {
+    order: 1;
+  }
+
+  #carte-tableau {
+    order: 2;
+  }
+}
