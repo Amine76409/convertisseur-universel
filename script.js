@@ -60,8 +60,34 @@ function remplirUnites() {
   }
 }
 
+// ----- Conversion -----
+function trouverUnite(categorie, id) {
+  return categorie.unites.find((u) => u.id === id);
+}
+
+// On passe par l'unité de base de la catégorie
+function convertirValeur(valeur, de, vers, categorie) {
+  return (valeur * de.facteur) / vers.facteur;
+}
+
+function convertir() {
+  const categorie = categorieChoisie();
+  if (!categorie) return;
+
+  const valeur = Number(champValeur.value);
+
+  const de = trouverUnite(categorie, listeDe.value);
+  const vers = trouverUnite(categorie, listeVers.value);
+  const resultat = convertirValeur(valeur, de, vers, categorie);
+  zoneResultat.textContent = valeur + " " + de.symbole + " = " + resultat + " " + vers.symbole;
+}
+
 // ----- Événements -----
 listeCategorie.addEventListener("change", remplirUnites);
+formulaire.addEventListener("submit", (evenement) => {
+  evenement.preventDefault(); // la page ne se recharge pas
+  convertir();
+});
 
 // ----- Démarrage -----
 chargerUnites();
