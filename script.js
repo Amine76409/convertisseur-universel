@@ -292,8 +292,8 @@ function relire(cle, secours) {
 
 // ----- Copier -----
 async function copierResultat() {
-  const texte = zoneResultat.textContent;
-  if (!texte.includes("=")) return;
+  if (!etat) return;
+  const texte = ecrireConversion([etat.categorie.id, etat.de.id, etat.vers.id, etat.valeur]);
   try {
     await navigator.clipboard.writeText(texte);
     btnCopier.textContent = t("copie");
