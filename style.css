@@ -37,6 +37,7 @@ body {
   color: var(--texte);
   background: var(--fond);
   line-height: 1.5;
+  transition: background-color 0.4s, color 0.4s;
 }
 
 /* ----- Fond animé : trois taches de couleur qui bougent ----- */
@@ -439,4 +440,39 @@ main section:first-of-type {
     opacity: 0;
     transform: translateX(-12px);
   }
+}
+
+/* ----- Mode clair ----- */
+body.clair {
+  --fond: #eef2f9;
+  --carte: #ffffff;
+  --carte-2: #f3f6fc;
+  --bord: rgba(15, 23, 42, 0.1);
+  --texte: #101828;
+  --texte-doux: #5b6780;
+  --turquoise: #0fb5a7;
+  --ombre: 0 20px 50px rgba(15, 23, 42, 0.12);
+}
+
+html:has(body.clair) {
+  background:
+    linear-gradient(rgba(15, 23, 42, 0.04) 1px, transparent 1px) 0 0 / 40px 40px,
+    linear-gradient(90deg, rgba(15, 23, 42, 0.04) 1px, transparent 1px) 0 0 / 40px 40px,
+    #eef2f9;
+}
+
+body.clair form,
+body.clair main section,
+body.clair #btn-langue,
+body.clair #btn-theme {
+  background: rgba(255, 255, 255, 0.75);
+}
+
+body.clair::before,
+body.clair::after {
+  opacity: 0.22;
+}
+
+body.clair select option {
+  background: #ffffff;
 }
