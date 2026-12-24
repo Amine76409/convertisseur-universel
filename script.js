@@ -32,7 +32,6 @@ const TEXTES = {
     titreResultat: "Résultat",
     placeholder: "Ex : 12,5",
     invalide: "Nombre invalide",
-    erreurChargement: "Impossible de charger les unités.",
     modeClair: "Mode clair",
     modeSombre: "Mode sombre",
     titreHistorique: "Historique",
@@ -50,7 +49,6 @@ const TEXTES = {
     titreResultat: "Result",
     placeholder: "E.g. 12.5",
     invalide: "Invalid number",
-    erreurChargement: "Unable to load the units.",
     modeClair: "Light mode",
     modeSombre: "Dark mode",
     titreHistorique: "History",
@@ -75,14 +73,13 @@ function nomDe(objet) {
 async function chargerUnites() {
   try {
     const reponse = await fetch("units.json");
-    const donnees = await reponse.json();
-    categories = donnees.categories;
-    remplirCategories();
+    if (!reponse.ok) throw new Error("units.json introuvable");
+    categories = (await reponse.json()).categories;
   } catch (erreur) {
-    // fetch ne marche pas si on ouvre le fichier sans serveur
-    zoneResultat.textContent = t("erreurChargement");
-    console.error(erreur);
+    // fetch ne marche pas si on ouvre le fichier sans serveur : on prend la copie
+    categories = UNITES_SECOURS.categories;
   }
+  remplirCategories();
 }
 
 // ----- Remplissage des listes -----

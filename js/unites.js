@@ -1,0 +1,597 @@
+// Copie de units.json, pour que la page marche aussi en double-cliquant sur index.html.
+// Après avoir changé units.json, lance : node outils/copier-unites.js
+var UNITES_SECOURS = {
+  "categories": [
+    {
+      "id": "longueur",
+      "nom": {
+        "fr": "Longueur",
+        "en": "Length"
+      },
+      "base": "m",
+      "unites": [
+        {
+          "id": "mm",
+          "nom": {
+            "fr": "Millimètre",
+            "en": "Millimetre"
+          },
+          "symbole": "mm",
+          "facteur": 0.001
+        },
+        {
+          "id": "cm",
+          "nom": {
+            "fr": "Centimètre",
+            "en": "Centimetre"
+          },
+          "symbole": "cm",
+          "facteur": 0.01
+        },
+        {
+          "id": "m",
+          "nom": {
+            "fr": "Mètre",
+            "en": "Metre"
+          },
+          "symbole": "m",
+          "facteur": 1
+        },
+        {
+          "id": "km",
+          "nom": {
+            "fr": "Kilomètre",
+            "en": "Kilometre"
+          },
+          "symbole": "km",
+          "facteur": 1000
+        },
+        {
+          "id": "in",
+          "nom": {
+            "fr": "Pouce",
+            "en": "Inch"
+          },
+          "symbole": "in",
+          "facteur": 0.0254
+        },
+        {
+          "id": "ft",
+          "nom": {
+            "fr": "Pied",
+            "en": "Foot"
+          },
+          "symbole": "ft",
+          "facteur": 0.3048
+        },
+        {
+          "id": "yd",
+          "nom": {
+            "fr": "Yard",
+            "en": "Yard"
+          },
+          "symbole": "yd",
+          "facteur": 0.9144
+        },
+        {
+          "id": "mi",
+          "nom": {
+            "fr": "Mile",
+            "en": "Mile"
+          },
+          "symbole": "mi",
+          "facteur": 1609.344
+        },
+        {
+          "id": "nmi",
+          "nom": {
+            "fr": "Mille marin",
+            "en": "Nautical mile"
+          },
+          "symbole": "nmi",
+          "facteur": 1852
+        }
+      ]
+    },
+    {
+      "id": "masse",
+      "nom": {
+        "fr": "Masse",
+        "en": "Mass"
+      },
+      "base": "kg",
+      "unites": [
+        {
+          "id": "mg",
+          "nom": {
+            "fr": "Milligramme",
+            "en": "Milligram"
+          },
+          "symbole": "mg",
+          "facteur": 1e-06
+        },
+        {
+          "id": "g",
+          "nom": {
+            "fr": "Gramme",
+            "en": "Gram"
+          },
+          "symbole": "g",
+          "facteur": 0.001
+        },
+        {
+          "id": "kg",
+          "nom": {
+            "fr": "Kilogramme",
+            "en": "Kilogram"
+          },
+          "symbole": "kg",
+          "facteur": 1
+        },
+        {
+          "id": "t",
+          "nom": {
+            "fr": "Tonne",
+            "en": "Tonne"
+          },
+          "symbole": "t",
+          "facteur": 1000
+        },
+        {
+          "id": "oz",
+          "nom": {
+            "fr": "Once",
+            "en": "Ounce"
+          },
+          "symbole": "oz",
+          "facteur": 0.028349523125
+        },
+        {
+          "id": "lb",
+          "nom": {
+            "fr": "Livre",
+            "en": "Pound"
+          },
+          "symbole": "lb",
+          "facteur": 0.45359237
+        },
+        {
+          "id": "st",
+          "nom": {
+            "fr": "Stone",
+            "en": "Stone"
+          },
+          "symbole": "st",
+          "facteur": 6.35029318
+        }
+      ]
+    },
+    {
+      "id": "temperature",
+      "nom": {
+        "fr": "Température",
+        "en": "Temperature"
+      },
+      "type": "temperature",
+      "base": "C",
+      "unites": [
+        {
+          "id": "C",
+          "nom": {
+            "fr": "Degré Celsius",
+            "en": "Degree Celsius"
+          },
+          "symbole": "°C"
+        },
+        {
+          "id": "F",
+          "nom": {
+            "fr": "Degré Fahrenheit",
+            "en": "Degree Fahrenheit"
+          },
+          "symbole": "°F"
+        },
+        {
+          "id": "K",
+          "nom": {
+            "fr": "Kelvin",
+            "en": "Kelvin"
+          },
+          "symbole": "K"
+        }
+      ]
+    },
+    {
+      "id": "volume",
+      "nom": {
+        "fr": "Volume",
+        "en": "Volume"
+      },
+      "base": "L",
+      "unites": [
+        {
+          "id": "mL",
+          "nom": {
+            "fr": "Millilitre",
+            "en": "Millilitre"
+          },
+          "symbole": "mL",
+          "facteur": 0.001
+        },
+        {
+          "id": "cL",
+          "nom": {
+            "fr": "Centilitre",
+            "en": "Centilitre"
+          },
+          "symbole": "cL",
+          "facteur": 0.01
+        },
+        {
+          "id": "L",
+          "nom": {
+            "fr": "Litre",
+            "en": "Litre"
+          },
+          "symbole": "L",
+          "facteur": 1
+        },
+        {
+          "id": "m3",
+          "nom": {
+            "fr": "Mètre cube",
+            "en": "Cubic metre"
+          },
+          "symbole": "m³",
+          "facteur": 1000
+        },
+        {
+          "id": "floz",
+          "nom": {
+            "fr": "Once liquide (US)",
+            "en": "Fluid ounce (US)"
+          },
+          "symbole": "fl oz",
+          "facteur": 0.0295735295625
+        },
+        {
+          "id": "cup",
+          "nom": {
+            "fr": "Tasse (US)",
+            "en": "Cup (US)"
+          },
+          "symbole": "cup",
+          "facteur": 0.2365882365
+        },
+        {
+          "id": "pt",
+          "nom": {
+            "fr": "Pinte (US)",
+            "en": "Pint (US)"
+          },
+          "symbole": "pt",
+          "facteur": 0.473176473
+        },
+        {
+          "id": "gal",
+          "nom": {
+            "fr": "Gallon (US)",
+            "en": "Gallon (US)"
+          },
+          "symbole": "gal",
+          "facteur": 3.785411784
+        }
+      ]
+    },
+    {
+      "id": "surface",
+      "nom": {
+        "fr": "Surface",
+        "en": "Area"
+      },
+      "base": "m2",
+      "unites": [
+        {
+          "id": "cm2",
+          "nom": {
+            "fr": "Centimètre carré",
+            "en": "Square centimetre"
+          },
+          "symbole": "cm²",
+          "facteur": 0.0001
+        },
+        {
+          "id": "m2",
+          "nom": {
+            "fr": "Mètre carré",
+            "en": "Square metre"
+          },
+          "symbole": "m²",
+          "facteur": 1
+        },
+        {
+          "id": "a",
+          "nom": {
+            "fr": "Are",
+            "en": "Are"
+          },
+          "symbole": "a",
+          "facteur": 100
+        },
+        {
+          "id": "ha",
+          "nom": {
+            "fr": "Hectare",
+            "en": "Hectare"
+          },
+          "symbole": "ha",
+          "facteur": 10000
+        },
+        {
+          "id": "km2",
+          "nom": {
+            "fr": "Kilomètre carré",
+            "en": "Square kilometre"
+          },
+          "symbole": "km²",
+          "facteur": 1000000
+        },
+        {
+          "id": "ft2",
+          "nom": {
+            "fr": "Pied carré",
+            "en": "Square foot"
+          },
+          "symbole": "ft²",
+          "facteur": 0.09290304
+        },
+        {
+          "id": "ac",
+          "nom": {
+            "fr": "Acre",
+            "en": "Acre"
+          },
+          "symbole": "ac",
+          "facteur": 4046.8564224
+        },
+        {
+          "id": "mi2",
+          "nom": {
+            "fr": "Mile carré",
+            "en": "Square mile"
+          },
+          "symbole": "mi²",
+          "facteur": 2589988.110336
+        }
+      ]
+    },
+    {
+      "id": "vitesse",
+      "nom": {
+        "fr": "Vitesse",
+        "en": "Speed"
+      },
+      "base": "m/s",
+      "unites": [
+        {
+          "id": "ms",
+          "nom": {
+            "fr": "Mètre par seconde",
+            "en": "Metre per second"
+          },
+          "symbole": "m/s",
+          "facteur": 1
+        },
+        {
+          "id": "kmh",
+          "nom": {
+            "fr": "Kilomètre par heure",
+            "en": "Kilometre per hour"
+          },
+          "symbole": "km/h",
+          "facteur": 0.2777777777777778
+        },
+        {
+          "id": "mph",
+          "nom": {
+            "fr": "Mile par heure",
+            "en": "Mile per hour"
+          },
+          "symbole": "mph",
+          "facteur": 0.44704
+        },
+        {
+          "id": "kn",
+          "nom": {
+            "fr": "Nœud",
+            "en": "Knot"
+          },
+          "symbole": "kn",
+          "facteur": 0.5144444444444445
+        },
+        {
+          "id": "fts",
+          "nom": {
+            "fr": "Pied par seconde",
+            "en": "Foot per second"
+          },
+          "symbole": "ft/s",
+          "facteur": 0.3048
+        }
+      ]
+    },
+    {
+      "id": "temps",
+      "nom": {
+        "fr": "Temps",
+        "en": "Time"
+      },
+      "base": "s",
+      "unites": [
+        {
+          "id": "ms",
+          "nom": {
+            "fr": "Milliseconde",
+            "en": "Millisecond"
+          },
+          "symbole": "ms",
+          "facteur": 0.001
+        },
+        {
+          "id": "s",
+          "nom": {
+            "fr": "Seconde",
+            "en": "Second"
+          },
+          "symbole": "s",
+          "facteur": 1
+        },
+        {
+          "id": "min",
+          "nom": {
+            "fr": "Minute",
+            "en": "Minute"
+          },
+          "symbole": "min",
+          "facteur": 60
+        },
+        {
+          "id": "h",
+          "nom": {
+            "fr": "Heure",
+            "en": "Hour"
+          },
+          "symbole": "h",
+          "facteur": 3600
+        },
+        {
+          "id": "j",
+          "nom": {
+            "fr": "Jour",
+            "en": "Day"
+          },
+          "symbole": "j",
+          "facteur": 86400
+        },
+        {
+          "id": "sem",
+          "nom": {
+            "fr": "Semaine",
+            "en": "Week"
+          },
+          "symbole": "sem",
+          "facteur": 604800
+        },
+        {
+          "id": "mois",
+          "nom": {
+            "fr": "Mois (moyen)",
+            "en": "Month (average)"
+          },
+          "symbole": "mois",
+          "facteur": 2629746
+        },
+        {
+          "id": "an",
+          "nom": {
+            "fr": "Année (moyenne)",
+            "en": "Year (average)"
+          },
+          "symbole": "an",
+          "facteur": 31556952
+        }
+      ]
+    },
+    {
+      "id": "donnees",
+      "nom": {
+        "fr": "Données numériques",
+        "en": "Digital storage"
+      },
+      "base": "o",
+      "unites": [
+        {
+          "id": "bit",
+          "nom": {
+            "fr": "Bit",
+            "en": "Bit"
+          },
+          "symbole": "bit",
+          "facteur": 0.125
+        },
+        {
+          "id": "o",
+          "nom": {
+            "fr": "Octet",
+            "en": "Byte"
+          },
+          "symbole": "o",
+          "facteur": 1
+        },
+        {
+          "id": "Ko",
+          "nom": {
+            "fr": "Kilooctet",
+            "en": "Kilobyte"
+          },
+          "symbole": "Ko",
+          "facteur": 1000
+        },
+        {
+          "id": "Mo",
+          "nom": {
+            "fr": "Mégaoctet",
+            "en": "Megabyte"
+          },
+          "symbole": "Mo",
+          "facteur": 1000000
+        },
+        {
+          "id": "Go",
+          "nom": {
+            "fr": "Gigaoctet",
+            "en": "Gigabyte"
+          },
+          "symbole": "Go",
+          "facteur": 1000000000
+        },
+        {
+          "id": "To",
+          "nom": {
+            "fr": "Téraoctet",
+            "en": "Terabyte"
+          },
+          "symbole": "To",
+          "facteur": 1000000000000
+        },
+        {
+          "id": "Kio",
+          "nom": {
+            "fr": "Kibioctet",
+            "en": "Kibibyte"
+          },
+          "symbole": "Kio",
+          "facteur": 1024
+        },
+        {
+          "id": "Mio",
+          "nom": {
+            "fr": "Mébioctet",
+            "en": "Mebibyte"
+          },
+          "symbole": "Mio",
+          "facteur": 1048576
+        },
+        {
+          "id": "Gio",
+          "nom": {
+            "fr": "Gibioctet",
+            "en": "Gibibyte"
+          },
+          "symbole": "Gio",
+          "facteur": 1073741824
+        }
+      ]
+    }
+  ]
+};
