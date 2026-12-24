@@ -729,6 +729,116 @@ var UNITES_SECOURS = {
           "facteur": 745.6998715822702
         }
       ]
+    },
+    {
+      "id": "pression",
+      "nom": {
+        "fr": "Pression",
+        "en": "Pressure"
+      },
+      "base": "Pa",
+      "unites": [
+        {
+          "id": "Pa",
+          "nom": {
+            "fr": "Pascal",
+            "en": "Pascal"
+          },
+          "symbole": "Pa",
+          "facteur": 1
+        },
+        {
+          "id": "hPa",
+          "nom": {
+            "fr": "Hectopascal",
+            "en": "Hectopascal"
+          },
+          "symbole": "hPa",
+          "facteur": 100
+        },
+        {
+          "id": "bar",
+          "nom": {
+            "fr": "Bar",
+            "en": "Bar"
+          },
+          "symbole": "bar",
+          "facteur": 100000
+        },
+        {
+          "id": "atm",
+          "nom": {
+            "fr": "Atmosphère",
+            "en": "Atmosphere"
+          },
+          "symbole": "atm",
+          "facteur": 101325
+        },
+        {
+          "id": "psi",
+          "nom": {
+            "fr": "PSI",
+            "en": "PSI"
+          },
+          "symbole": "psi",
+          "facteur": 6894.757293168
+        },
+        {
+          "id": "mmHg",
+          "nom": {
+            "fr": "Millimètre de mercure",
+            "en": "Millimetre of mercury"
+          },
+          "symbole": "mmHg",
+          "facteur": 133.322387415
+        }
+      ]
+    },
+    {
+      "id": "force",
+      "nom": {
+        "fr": "Force",
+        "en": "Force"
+      },
+      "base": "N",
+      "unites": [
+        {
+          "id": "N",
+          "nom": {
+            "fr": "Newton",
+            "en": "Newton"
+          },
+          "symbole": "N",
+          "facteur": 1
+        },
+        {
+          "id": "kN",
+          "nom": {
+            "fr": "Kilonewton",
+            "en": "Kilonewton"
+          },
+          "symbole": "kN",
+          "facteur": 1000
+        },
+        {
+          "id": "kgf",
+          "nom": {
+            "fr": "Kilogramme-force",
+            "en": "Kilogram-force"
+          },
+          "symbole": "kgf",
+          "facteur": 9.80665
+        },
+        {
+          "id": "lbf",
+          "nom": {
+            "fr": "Livre-force",
+            "en": "Pound-force"
+          },
+          "symbole": "lbf",
+          "facteur": 4.4482216152605
+        }
+      ]
     }
   ]
 };
