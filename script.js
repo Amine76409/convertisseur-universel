@@ -12,6 +12,52 @@ const btnInverser = document.getElementById("btn-inverser");
 
 // ----- Données -----
 let categories = []; // rempli avec le fichier units.json
+let langue = "fr"; // "fr" ou "en"
+
+// Textes de l'interface dans les deux langues
+const TEXTES = {
+  fr: {
+    titre: "Convertisseur universel",
+    sousTitre: "Convertis des unités de mesure en un clic.",
+    labelValeur: "Valeur",
+    labelCategorie: "Catégorie",
+    labelDe: "De",
+    labelVers: "Vers",
+    titreResultat: "Résultat",
+    placeholder: "Ex : 12,5",
+    invalide: "Nombre invalide",
+    erreurChargement: "Impossible de charger les unités.",
+    modeClair: "Mode clair",
+    modeSombre: "Mode sombre",
+    titreHistorique: "Historique",
+    historiqueVide: "Aucune conversion pour l'instant.",
+    copier: "Copier",
+    copie: "Copié !",
+  },
+  en: {
+    titre: "Universal converter",
+    sousTitre: "Convert units of measurement in one click.",
+    labelValeur: "Value",
+    labelCategorie: "Category",
+    labelDe: "From",
+    labelVers: "To",
+    titreResultat: "Result",
+    placeholder: "E.g. 12.5",
+    invalide: "Invalid number",
+    erreurChargement: "Unable to load the units.",
+    modeClair: "Light mode",
+    modeSombre: "Dark mode",
+    titreHistorique: "History",
+    historiqueVide: "No conversion yet.",
+    copier: "Copy",
+    copie: "Copied!",
+  },
+};
+
+// Renvoie le texte qui correspond à la clé, dans la langue choisie
+function t(cle) {
+  return TEXTES[langue][cle];
+}
 
 // Renvoie le nom d'une catégorie ou d'une unité
 function nomDe(objet) {
@@ -27,7 +73,7 @@ async function chargerUnites() {
     remplirCategories();
   } catch (erreur) {
     // fetch ne marche pas si on ouvre le fichier sans serveur
-    zoneResultat.textContent = "Impossible de charger les unités.";
+    zoneResultat.textContent = t("erreurChargement");
     console.error(erreur);
   }
 }
@@ -93,7 +139,7 @@ function convertirTemperature(valeur, de, vers) {
 
 // Affiche un nombre proprement (6 décimales maximum)
 function formater(nombre) {
-  const locale = "fr-FR";
+  const locale = langue === "en" ? "en-US" : "fr-FR";
   const taille = Math.abs(nombre);
   // pour les nombres très grands ou très petits, on utilise la notation scientifique
   if (taille >= 1e12 || (taille !== 0 && taille < 1e-6)) {
@@ -114,7 +160,7 @@ function convertir() {
   }
   const valeur = Number(texte);
   if (Number.isNaN(valeur)) {
-    zoneResultat.textContent = "Nombre invalide";
+    zoneResultat.textContent = t("invalide");
     return;
   }
 
@@ -133,6 +179,16 @@ function inverserUnites() {
   convertir();
 }
 
+// ----- Langue -----
+// Met tous les textes de la page dans la langue choisie
+function appliquerTextes() {
+  document.documentElement.lang = langue;
+  for (const element of document.querySelectorAll("[data-i18n]")) {
+    element.textContent = t(element.dataset.i18n);
+  }
+  champValeur.placeholder = t("placeholder");
+}
+
 // ----- Événements -----
 listeCategorie.addEventListener("change", remplirUnites);
 formulaire.addEventListener("submit", (evenement) => {
@@ -145,4 +201,5 @@ listeVers.addEventListener("change", convertir);
 btnInverser.addEventListener("click", inverserUnites);
 
 // ----- Démarrage -----
+appliquerTextes();
 chargerUnites();
