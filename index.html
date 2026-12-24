@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Convertisseur universel</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Convertisseur universel</h1>
+    <p>Convertis des unités de mesure en un clic.</p>
+  </header>
+
+  <main>
+    <form id="form-conversion">
+      <label for="valeur">Valeur</label>
+      <input type="text" id="valeur" inputmode="decimal" placeholder="Ex : 12,5" autocomplete="off">
+
+      <label for="categorie">Catégorie</label>
+      <select id="categorie"></select>
+
+      <label for="unite-de">De</label>
+      <select id="unite-de"></select>
+
+      <label for="unite-vers">Vers</label>
+      <select id="unite-vers"></select>
+
+      <button type="submit">Convertir</button>
+    </form>
+
+    <section>
+      <h2>Résultat</h2>
+      <p id="resultat">—</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Amine Kouaidi · 2026</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
