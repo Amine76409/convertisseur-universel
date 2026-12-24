@@ -8,6 +8,7 @@ const listeCategorie = document.getElementById("categorie");
 const listeDe = document.getElementById("unite-de");
 const listeVers = document.getElementById("unite-vers");
 const zoneResultat = document.getElementById("resultat");
+const btnInverser = document.getElementById("btn-inverser");
 
 // ----- Données -----
 let categories = []; // rempli avec le fichier units.json
@@ -102,6 +103,14 @@ function convertir() {
   zoneResultat.textContent = valeur + " " + de.symbole + " = " + resultat + " " + vers.symbole;
 }
 
+// Échange les unités "De" et "Vers"
+function inverserUnites() {
+  const ancienDe = listeDe.value;
+  listeDe.value = listeVers.value;
+  listeVers.value = ancienDe;
+  convertir();
+}
+
 // ----- Événements -----
 listeCategorie.addEventListener("change", remplirUnites);
 formulaire.addEventListener("submit", (evenement) => {
@@ -111,6 +120,7 @@ formulaire.addEventListener("submit", (evenement) => {
 champValeur.addEventListener("input", convertir);
 listeDe.addEventListener("change", convertir);
 listeVers.addEventListener("change", convertir);
+btnInverser.addEventListener("click", inverserUnites);
 
 // ----- Démarrage -----
 chargerUnites();
