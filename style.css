@@ -810,3 +810,50 @@ button:focus-visible {
   color: #ffffff;
   border-color: #46557f;
 }
+
+/* ----- Quiz ----- */
+.quiz-question {
+  margin: 14px 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.quiz-choix {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+}
+
+.quiz-choix .case {
+  font-family: var(--police-mono);
+  font-weight: 700;
+}
+
+.quiz-choix .juste {
+  border-color: #2fd67b;
+  background: rgba(47, 214, 123, 0.2);
+}
+
+.quiz-choix .faux {
+  border-color: #ff5c6c;
+  background: rgba(255, 92, 108, 0.2);
+}
+
+.quiz-score {
+  margin-top: 14px;
+  color: var(--texte-doux);
+}
+
+.quiz-suite {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+@media (min-width: 1080px) {
+  #carte-quiz {
+    grid-column: 1 / -1;
+    order: 3;
+  }
+}

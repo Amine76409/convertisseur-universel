@@ -101,3 +101,14 @@ test("tous les exemples proposés sont compris", () => {
   const exemples = new Function(code.split("ajouterModule")[0] + "return EXEMPLES;")().flat();
   for (const phrase of exemples) assert.ok(C.comprendrePhrase(phrase, categories)?.vers, phrase);
 });
+
+test("les questions du quiz ont une seule bonne réponse", () => {
+  global.convertirValeur = C.convertirValeur;
+  const { fabriquerQuestion } = require("../js/quiz.js");
+  for (let i = 0; i < 500; i++) {
+    const q = fabriquerQuestion(categories);
+    assert.strictEqual(q.choix.length, 4);
+    assert.strictEqual(new Set(q.choix).size, 4);
+    assert.ok(q.choix.includes(q.bonne));
+  }
+});
