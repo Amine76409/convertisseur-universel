@@ -1,0 +1,22 @@
+{
+  "categories": [
+    {
+      "id": "longueur",
+      "nom": {
+        "fr": "Longueur"
+      },
+      "base": "m",
+      "unites": [
+        { "id": "mm", "nom": { "fr": "Millimètre" }, "symbole": "mm", "facteur": 0.001 },
+        { "id": "cm", "nom": { "fr": "Centimètre" }, "symbole": "cm", "facteur": 0.01 },
+        { "id": "m", "nom": { "fr": "Mètre" }, "symbole": "m", "facteur": 1 },
+        { "id": "km", "nom": { "fr": "Kilomètre" }, "symbole": "km", "facteur": 1000 },
+        { "id": "in", "nom": { "fr": "Pouce" }, "symbole": "in", "facteur": 0.0254 },
+        { "id": "ft", "nom": { "fr": "Pied" }, "symbole": "ft", "facteur": 0.3048 },
+        { "id": "yd", "nom": { "fr": "Yard" }, "symbole": "yd", "facteur": 0.9144 },
+        { "id": "mi", "nom": { "fr": "Mile" }, "symbole": "mi", "facteur": 1609.344 },
+        { "id": "nmi", "nom": { "fr": "Mille marin" }, "symbole": "nmi", "facteur": 1852 }
+      ]
+    }
+  ]
+}
