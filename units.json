@@ -200,6 +200,37 @@
         { "id": "kgf", "nom": { "fr": "Kilogramme-force", "en": "Kilogram-force" }, "symbole": "kgf", "facteur": 9.80665 },
         { "id": "lbf", "nom": { "fr": "Livre-force", "en": "Pound-force" }, "symbole": "lbf", "facteur": 4.4482216152605 }
       ]
+    },
+    {
+      "id": "angle",
+      "nom": {
+        "fr": "Angle",
+        "en": "Angle"
+      },
+      "base": "deg",
+      "unites": [
+        { "id": "deg", "nom": { "fr": "Degré", "en": "Degree" }, "symbole": "°", "facteur": 1 },
+        { "id": "rad", "nom": { "fr": "Radian", "en": "Radian" }, "symbole": "rad", "facteur": 57.29577951308232 },
+        { "id": "grad", "nom": { "fr": "Grade", "en": "Gradian" }, "symbole": "gon", "facteur": 0.9 },
+        { "id": "tour", "nom": { "fr": "Tour", "en": "Turn" }, "symbole": "tr", "facteur": 360 },
+        { "id": "minarc", "nom": { "fr": "Minute d’arc", "en": "Arcminute" }, "symbole": "′", "facteur": 0.016666666666666666 },
+        { "id": "secarc", "nom": { "fr": "Seconde d’arc", "en": "Arcsecond" }, "symbole": "″", "facteur": 0.0002777777777777778 }
+      ]
+    },
+    {
+      "id": "frequence",
+      "nom": {
+        "fr": "Fréquence",
+        "en": "Frequency"
+      },
+      "base": "Hz",
+      "unites": [
+        { "id": "Hz", "nom": { "fr": "Hertz", "en": "Hertz" }, "symbole": "Hz", "facteur": 1 },
+        { "id": "kHz", "nom": { "fr": "Kilohertz", "en": "Kilohertz" }, "symbole": "kHz", "facteur": 1000 },
+        { "id": "MHz", "nom": { "fr": "Mégahertz", "en": "Megahertz" }, "symbole": "MHz", "facteur": 1000000 },
+        { "id": "GHz", "nom": { "fr": "Gigahertz", "en": "Gigahertz" }, "symbole": "GHz", "facteur": 1000000000 },
+        { "id": "rpm", "nom": { "fr": "Tour par minute", "en": "Revolution per minute" }, "symbole": "tr/min", "facteur": 0.016666666666666666 }
+      ]
     }
   ]
 }
