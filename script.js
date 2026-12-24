@@ -95,7 +95,17 @@ function convertir() {
   const categorie = categorieChoisie();
   if (!categorie) return;
 
-  const valeur = Number(champValeur.value);
+  // on accepte la virgule comme en français
+  const texte = champValeur.value.trim().replace(",", ".");
+  if (texte === "") {
+    zoneResultat.textContent = "—";
+    return;
+  }
+  const valeur = Number(texte);
+  if (Number.isNaN(valeur)) {
+    zoneResultat.textContent = "Nombre invalide";
+    return;
+  }
 
   const de = trouverUnite(categorie, listeDe.value);
   const vers = trouverUnite(categorie, listeVers.value);
