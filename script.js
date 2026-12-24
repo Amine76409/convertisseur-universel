@@ -37,7 +37,31 @@ function remplirCategories() {
   for (const categorie of categories) {
     listeCategorie.add(new Option(nomDe(categorie), categorie.id));
   }
+  remplirUnites();
 }
+
+// Renvoie la catégorie choisie dans la liste
+function categorieChoisie() {
+  return categories.find((c) => c.id === listeCategorie.value);
+}
+
+function remplirUnites() {
+  const categorie = categorieChoisie();
+  listeDe.innerHTML = "";
+  listeVers.innerHTML = "";
+  for (const unite of categorie.unites) {
+    const texte = nomDe(unite) + " (" + unite.symbole + ")";
+    listeDe.add(new Option(texte, unite.id));
+    listeVers.add(new Option(texte, unite.id));
+  }
+  // par défaut, on met la deuxième unité dans "Vers"
+  if (categorie.unites.length > 1) {
+    listeVers.selectedIndex = 1;
+  }
+}
+
+// ----- Événements -----
+listeCategorie.addEventListener("change", remplirUnites);
 
 // ----- Démarrage -----
 chargerUnites();
